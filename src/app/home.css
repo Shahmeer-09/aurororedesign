@@ -104,7 +104,7 @@
 }
 
 .gate-wordmark {
-  width: clamp(9rem, 40vw, 14rem);
+  width: clamp(12rem, 52vw, 20rem);
   height: auto;
 }
 .gate-trigger,
@@ -155,7 +155,7 @@ html:has(.gate-dialog[open]) {
 .gate-paper {
   position: absolute;
   inset: 0;
-  background: #a77a79;
+  background: #8c68a8;
 }
 .gate-paper {
   background: #f5efe5;
@@ -209,9 +209,17 @@ html:has(.gate-dialog[open]) {
   padding-top: 1rem;
 }
 .gate-bottom a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   padding-block: 0.55rem;
   text-decoration: underline;
   text-underline-offset: 0.3em;
+}
+
+.gate-bottom .concept-icon {
+  width: 1.15em;
+  height: 1.15em;
 }
 
 .gate-spread {
@@ -224,12 +232,13 @@ html:has(.gate-dialog[open]) {
 }
 @media (min-width: 768px) {
   .gate-spread {
-    grid-template-columns: minmax(0, 1fr) 32%;
+    grid-template-columns: minmax(0, 1fr) 34%;
     gap: 1rem;
   }
   .gate-art {
     display: block;
-    height: clamp(10rem, 28vh, 18rem);
+    aspect-ratio: 3 / 4;
+    width: 100%;
     overflow: hidden;
     background: #ddcfc9;
   }
@@ -436,20 +445,35 @@ main:has(+ .journal-footer) > :last-child:not(.photo-ending) {
 .concept-pill {
   display: inline-flex;
   align-items: center;
+  gap: 0.55rem;
   min-height: 44px;
   width: fit-content;
   font-size: 0.9375rem;
   font-weight: 700;
 }
 
+.concept-icon {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+}
+
 .concept-link {
-  text-decoration: underline;
-  text-decoration-color: var(--concept-emphasis);
-  text-underline-offset: 0.25em;
+  justify-content: center;
+  padding: 0.65rem 1.35rem;
+  border: 1px solid currentColor;
+  border-radius: 100vw;
+  background: transparent;
+  text-decoration: none;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
 }
 
 .concept-link:hover {
-  color: var(--concept-emphasis);
+  background: var(--home-purple);
+  border-color: var(--home-purple);
+  color: var(--concept-light);
 }
 
 .concept-pill {
@@ -669,9 +693,9 @@ main:has(+ .journal-footer) > :last-child:not(.photo-ending) {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid var(--concept-line);
   border-radius: 1.1rem;
   background: var(--concept-light);
+  box-shadow: 0 1.1rem 2.4rem -1.4rem rgb(61 35 79 / 0.4);
   transition:
     transform 240ms var(--ease-out, ease),
     box-shadow 240ms ease;
@@ -679,7 +703,7 @@ main:has(+ .journal-footer) > :last-child:not(.photo-ending) {
 
 .concept-cards li:hover {
   transform: translateY(-4px);
-  box-shadow: 0 1.25rem 2.5rem -1.5rem rgb(61 35 79 / 0.45);
+  box-shadow: 0 1.6rem 3rem -1.4rem rgb(61 35 79 / 0.55);
 }
 
 .concept-card-image {
@@ -729,8 +753,7 @@ main:has(+ .journal-footer) > :last-child:not(.photo-ending) {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.85rem 1.4rem;
-  border-top: 1px solid var(--concept-line);
+  padding: 0.35rem 1.4rem 1.3rem;
 }
 
 .concept-card-action strong {
@@ -747,8 +770,12 @@ main:has(+ .journal-footer) > :last-child:not(.photo-ending) {
   font-weight: 600;
 }
 
+.concept-card-action:not(:has(strong)) {
+  justify-content: center;
+}
+
 .concept-card-action:not(:has(strong)) .concept-pill {
-  width: 100%;
+  width: 92%;
 }
 
 #testimonials .concept-shop-heading {
@@ -818,6 +845,12 @@ main:has(+ .journal-footer) > :last-child:not(.photo-ending) {
   border-color: var(--concept-light);
   background: var(--concept-light);
   color: var(--concept-ink);
+}
+
+.concept-retreat .concept-link:hover {
+  border-color: var(--home-lavender);
+  background: var(--home-lavender);
+  color: var(--home-purple-dark);
 }
 
 .concept-retreat .concept-pill:hover {
@@ -1289,4 +1322,24 @@ main:has(+ .journal-footer) > :last-child:not(.photo-ending) {
 
 .concept-retreat .concept-arch {
   object-position: center 68%;
+}
+
+/* Plain text links where a ghost button would compete with the main action. */
+:is(.concept-close, .concept-retreat) .concept-link {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+:is(.concept-close, .concept-retreat) .concept-link:hover {
+  border: 0;
+  background: none;
+  color: var(--concept-emphasis);
+}
+
+.concept-retreat .concept-actions {
+  justify-content: space-between;
 }
