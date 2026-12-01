@@ -4,22 +4,22 @@ import "./globals.css";
 import "./home.css";
 import { SiteFooter } from "./_components/site-chrome";
 
-const geist = localFont({
-  src: "./fonts/geist.woff2",
-  variable: "--font-geist",
-  weight: "400 600",
-});
-
-const cormorant = localFont({
+const openSans = localFont({
   src: [
-    { path: "./fonts/cormorant-garamond.woff2", weight: "500 600" },
+    { path: "./fonts/open-sans.woff2", weight: "300 800" },
     {
-      path: "./fonts/cormorant-garamond-italic.woff2",
-      weight: "500",
+      path: "./fonts/open-sans-italic.woff2",
+      weight: "300 800",
       style: "italic",
     },
   ],
-  variable: "--font-cormorant",
+  variable: "--font-open-sans",
+});
+
+const adamina = localFont({
+  src: "./fonts/adamina.woff2",
+  variable: "--font-adamina",
+  weight: "400",
 });
 
 export const metadata: Metadata = {
@@ -32,7 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geist.variable} ${cormorant.variable} motion-safe:scroll-smooth`}
+      className={`${openSans.variable} ${adamina.variable} motion-safe:scroll-smooth`}
     >
       <body className="bg-background font-sans text-foreground antialiased">
         {children}

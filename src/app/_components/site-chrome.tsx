@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { KineticNavigation } from "@/components/ui/sterling-gate-kinetic-navigation";
+import { sessionHref, sessions } from "../services/sessions";
 import { bookingAnchor, navigation, siteLinks } from "../site-links";
 
 export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
@@ -127,6 +128,54 @@ export function SiteFooter() {
             ))}
           </ul>
         </div>
+      </div>
+      <div className="concept-footer concept-wrap">
+        <nav className="concept-footer-grid" aria-label="Footer navigation">
+          <div className="concept-footer-brand">
+            <a href="/" aria-label="Aurora Luna Star home">
+              <Image
+                src="/aurora/aurora-logo.png"
+                width={172}
+                height={81}
+                alt=""
+              />
+            </a>
+            <p>Alchemy ~ Alignment ~ Ascension.</p>
+            <p>
+              Interdimensional Channel and Soul Vibrational Alchemist, based in
+              Sedona.
+            </p>
+          </div>
+          <div>
+            <h2>Explore</h2>
+            <a href="#about">About Aurora</a>
+            <a href={siteLinks.starseeds}>Starseeds</a>
+            <a href="#shop">Shop</a>
+            <a href={siteLinks.media}>Media</a>
+            <a href="#retreat">Retreat</a>
+          </div>
+          <div>
+            <h2>Sessions</h2>
+            {sessions.map(({ id, name }) => (
+              <a key={name} href={sessionHref(id)}>
+                {name}
+              </a>
+            ))}
+            <a href="#meditation">Free Fear Clear Meditation</a>
+          </div>
+          <div>
+            <h2>Connect</h2>
+            {socials.map(({ label, href }) => (
+              <a key={label} href={href}>
+                {label}
+              </a>
+            ))}
+            <a href={bookingAnchor}>Book a Session</a>
+          </div>
+        </nav>
+        <p className="concept-footer-credit">
+          © Aurora Luna Star. All rights reserved.
+        </p>
       </div>
       <p className="footer-credit">© Aurora Luna Star · Made with ♥</p>
     </footer>

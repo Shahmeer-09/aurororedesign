@@ -15,19 +15,19 @@ colors:
   control-line: "#857389"
 typography:
   display:
-    fontFamily: "Cormorant Garamond, Georgia, serif"
+    fontFamily: "Adamina, Georgia, serif"
     fontSize: "clamp(4rem, 6.5vw, 6rem)"
-    fontWeight: 500
+    fontWeight: 400
     lineHeight: 0.99
     letterSpacing: "-0.03em"
   headline:
-    fontFamily: "Cormorant Garamond, Georgia, serif"
+    fontFamily: "Adamina, Georgia, serif"
     fontSize: "clamp(2.65rem, 5.5vw, 4.6rem)"
-    fontWeight: 500
+    fontWeight: 400
     lineHeight: 0.99
     letterSpacing: "-0.03em"
   body:
-    fontFamily: "Geist, sans-serif"
+    fontFamily: "Open Sans, sans-serif"
 rounded:
   panel: "1rem"
   feature-panel: "0.5rem"
@@ -45,29 +45,22 @@ components:
 
 ## Overview
 
-The homepage is a practitioner profile in warm ivory and deep plum. The opening uses the supplied transparent title artwork, centered over Aurora’s original video. The header wordmark and shared Menu trigger sit on the footage. Place the ivory booking action at the lower right of the hero and repeat the dark booking action in the introduction. The full site navigation is available in the homepage footer.
-
-## Landing-page layout plan
+The homepage opens with Aurora’s original video, centered title artwork, and overlay menu. Below the hero, the supplied HTML concept sets the editorial composition with ivory, warm paper, lilac, and plum sections. The live page uses the app’s configured Adamina and Open Sans.
 
 | Section | Composition and visitor action |
 | --- | --- |
-| Opening | Center the original transparent title over the video. Place the wordmark at the left, Menu at the top right, and booking action at the lower right. |
-| Introduction | Cut to ivory and Aurora’s garden portrait. Set the fear question in roman and italic serif, then offer booking and her story. |
-| Private sessions | Present three illustrated session covers on a warm rose and apricot field. Each entry reaches its own booking or inquiry destination. |
-| Client voice | Center Erik L.’s full testimonial over the purple-tinted Milky Way video. The video stays fixed on hover-capable devices when reduced motion is off. |
-| Fear Clear | Pair Aurora’s singing-bowl portrait with the live signup. Keep the form visible alongside its 30-minute meditation description. |
-| Retreats and recordings | Lead with the retreat cover. Place three recordings in a quieter list alongside it, then link to the shop. |
-| Footer | Pair the brand mark and booking link with a three-photo directory on textured plum. Include site destinations, cart, and meditation. Reuse this ending across routes. |
-
-Desktop chapters use a 92svh minimum and expand with their contents. Narrow screens follow the natural reading height. The homepage hero and animated closing sections use 30svh of overlap travel. The photo CTAs on About, Services, and Starseeds keep their backgrounds fixed to the desktop viewport during scroll. These photos scroll with the page on touch devices and with reduced motion. The shared footer passes over the last section as it enters the viewport. Other chapters use 16svh of overlap, and the testimonial scrolls in normal flow. Reduced motion keeps the chapters in normal flow and shows a still sky by default. The Home menu preview uses Aurora’s garden portrait. The global footer uses Xinyi Wen’s pink clouds under an even dark purple tint. [Unsplash photo](https://unsplash.com/photos/pink-clouds-filling-the-sky-qjCHPZbeXCQ)
-
-The testimonial combines roman and italic Cormorant Garamond over the Eclipse Chasers timelapse and a masked cloud photograph. [Milky Way footage](https://www.pexels.com/video/milky-way-timelapse-27775202/) · [Cloud photograph](https://www.pexels.com/photo/clouds-in-the-sky-8726320/)
+| Introduction | Follow a short strip of client quotes with a Starseeds checklist and Aurora’s arched portrait and introduction. |
+| Method and sessions | Set Alchemy, Alignment, and Ascension as ruled rows. Show private sessions as three arched meditation photo cards with booking or inquiry links. |
+| Fear Clear | Pair the meditation cover with the existing Flodesk signup on a lilac surface. |
+| Offerings and retreat | Show three products in matching arched cards, link to the full shop, and keep both reservation options in a separate purple retreat spread. |
+| Client stories and closing | Pair an attributed quote with client portraits, then offer booking and the free meditation. |
+| Homepage footer | Use the compact four-column directory from the HTML concept on #4E2F67, with the copyright below a fine rule. |
 
 ## Guidelines for new pages
 
 - **Choose the opening based on the page’s purpose.** Place the overlay menu above a portrait, working photograph, featured recording, shop feature, or contact composition.
 - **Build the page body on plum.** Use the shared `wrap` container and `section-space` utility from [globals.css](../src/app/globals.css). Alternate open text sections with image-led sections and use fine borders to separate lists or content groups.
-- **Use gold to guide attention.** Set large headings in Cormorant Garamond and keep descriptions and controls in Geist. Use muted plum-gray for supporting copy and warm gold for primary actions and keyboard focus.
+- **Use gold to guide attention.** Set large headings in Adamina and keep descriptions and controls in Open Sans. Use muted plum-gray for supporting copy and warm gold for primary actions and keyboard focus.
 - **Reuse the site controls.** Start with the shared [SiteHeader and SiteFooter](../src/app/_components/site-chrome.tsx). Use the shared [Button and ButtonLink](../src/components/button.tsx) for actions, the outline variant for secondary actions, and gold text links for inline navigation.
 - **Frame imagery according to its purpose.** Use simple frames for photography and artwork. Existing service and partner portraits may use an arch. Where text overlaps footage or artwork, darken the image only as much as needed for readability.
 - **Design the mobile reading order.** Stack most desktop columns below 768px and place the heading, key copy, and action before supporting artwork when that helps visitors act. Verify keyboard focus, reduced motion, and horizontal fit at narrow widths.
@@ -78,13 +71,13 @@ Primary actions use a flat gold fill and dark plum text. Secondary actions use a
 
 ## Typography
 
-Display text and quotations use Cormorant Garamond at medium weight. Body text, navigation, and actions use Geist. The homepage introduction sets the second half of its question in italic bronze. Below 640px it uses balanced wrapping and a smaller fluid scale. Interior titles align to the content edge.
+Display text and quotations use Adamina at regular weight. Body text, navigation, and actions use Open Sans. Homepage display headings use deep purple italic emphasis on light surfaces and lavender on purple. Primary actions on light surfaces use the same #4E2F67 as the retreat and footer. Interior titles align to the content edge.
 
 ## Layout
 
 Content uses a centered 72rem maximum container; the full navigation header can extend to 100rem. Section spacing ranges from 4rem to 8rem. The same menu opens at all widths. Section grids become a single column below 768px.
 
-The homepage uses its own [editorial stylesheet](../src/app/home.css). Pair a rectangular garden portrait with the introduction on ivory. Follow with the three illustrated sessions, a full-width Milky Way testimonial, the Fear Clear signup on a bright pink fur texture with dark plum text and a raspberry-plum signup action, and a retreat cover beside three recording links. On narrow screens these spreads stack. Keep photography static. The hero footage has up to 48px of desktop scroll travel and a still poster for reduced motion. Both background videos play in view when motion is enabled.
+The [homepage stylesheet](../src/app/home.css) uses a centered 70rem container and converts split sections to a single column below 901px. The original hero overlaps the opening quote strip on scroll. Reduced motion keeps its poster visible and the sections in normal flow.
 
 Use the star field on Starseeds. Keep other openings focused on the subject of the page. Closing actions belong to the relevant section. Photo CTAs have a moderate minimum height on desktop and grow with their content.
 
@@ -96,13 +89,13 @@ Use adjacent shades of plum and fine rules to separate sections. A dark overlay 
 
 ## Shapes
 
-Homepage photographs and artwork have square corners. Buttons and signup fields use an 8px radius.
+The homepage uses portrait arches, softly rounded meditation artwork, and pill-shaped actions.
 
 ## Components
 
-The shared header places the Aurora mark on the left and Menu on the right. The wordmark overlays the footage on Home and the hero image on the five pages with an EditionHero. The menu sheet also uses the wordmark. Two sliding panels reveal large Cormorant Garamond links on ivory. On desktop, hovering or focusing a destination changes the facing photograph. Mobile uses the entire sheet for links. Escape and Close restore focus to the trigger.
+The shared header places the Aurora mark on the left and Menu on the right. The wordmark overlays the footage on Home and the hero image on the five pages with an EditionHero. The menu sheet also uses the wordmark. Two sliding panels reveal large Adamina links on ivory. On desktop, hovering or focusing a destination changes the facing photograph. Mobile uses the entire sheet for links. Escape and Close restore focus to the trigger.
 
-Buttons pair 16px line icons with medium-weight Geist labels. Primary hover lightens the gold fill. Secondary hover raises the plum surface one step. Keyboard focus uses a 2px gold outline offset by 5px. Reduced-motion preferences disable button motion. Form controls keep visible labels, dark plum fills, and a 2.875rem minimum height. The signup action spans the form width.
+Buttons pair 16px line icons with medium-weight Open Sans labels. Primary hover lightens the gold fill. Secondary hover raises the plum surface one step. Keyboard focus uses a 2px gold outline offset by 5px. Reduced-motion preferences disable button motion. Form controls keep visible labels, dark plum fills, and a 2.875rem minimum height. The signup action spans the form width.
 
 The document uses native smooth anchor scrolling and a slim purple scrollbar. Reduced-motion preferences use immediate scrolling and the homepage poster.
 
@@ -110,7 +103,7 @@ Selected interior-page introductions, product listings, and portraits reveal onc
 
 Product details open on ivory with the original cover beside the title, format, price, and shop link. On mobile, the title precedes the cover. Descriptions with a program list pair the overview with the list in a blush panel. On narrow screens the list follows the overview in reading order. Shorter descriptions use a centered reading column.
 
-The root layout owns the footer. The homepage footer includes the full booking invitation and fills 100vh, including the copyright strip. It grows when the content needs more room. Inner pages use a compact mark with Aurora’s introduction, linked photos, navigation, and socials. Their hero and footer imagery moves with scroll when motion is enabled. The shared footer closes with a berry-to-plum copyright strip.
+The root layout owns the footer. The homepage footer sizes to its content and groups links under Explore, Sessions, and Connect beside the brand. Inner pages use a compact mark with Aurora’s introduction, linked photos, navigation, and socials. Their hero and footer imagery moves with scroll when motion is enabled. Inner pages close with a berry-to-plum copyright strip.
 
 ## Asset sources
 
@@ -129,3 +122,5 @@ The root layout owns the footer. The homepage footer includes the full booking i
 - Pink and purple stone texture by Erika Löwe, saved for later. [Unsplash](https://unsplash.com/photos/a-pink-and-purple-background-with-a-grungy-effect-gi7JKGndUL4)
 
 - Pink fur texture by Alexander Grey, used in Fear Clear with a light blush wash. [Unsplash](https://unsplash.com/photos/a-close-up-of-a-pink-fur-texture-dG9fUG0Jpos)
+
+- Homepage session photography uses [Alina Chernii’s forest meditation](https://www.pexels.com/photo/woman-meditating-in-forest-17943267/), [Antoni Shkraba’s sound meditation](https://www.pexels.com/photo/photo-of-a-person-playing-a-tibetan-singing-bowl-near-a-woman-6252142/), and [Magicbowls’ singing bowl detail](https://www.pexels.com/photo/healing-music-3544322/) under the [Pexels License](https://www.pexels.com/license/).

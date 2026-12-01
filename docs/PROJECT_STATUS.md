@@ -1,7 +1,25 @@
 # Project status
 
-- **Last updated** · 2026-11-27
+- **Last updated** · 2026-12-01
 - **Current phase** · Public site pages ready for review
+
+## Homepage layout refinement
+
+Session and product cards are 66rem wide with larger type. Trust Yourself Retreat and Fear Clear now use the arch portrait treatment from Meet Aurora (singing-bowl portrait for the retreat; meadow portrait with an offset outline arch for Fear Clear), the shop, Fear Clear, and retreat sections have tighter vertical padding (up to 5.5rem), and Meet Aurora uses the same outlined arch as Fear Clear. In Testimonials the plum featured card auto-rotates through all four stories (8s, crossfade, progress bars, pauses on hover, focus, expand, and off-screen; no autoplay under reduced motion) with an inline “Read full story” expander; Georgia P., Shanna S., and Aline G. stay below. The closing CTA uses the pink cloud photo with the buttons beside the headline. Biome and TypeScript passed; Chrome at 1440px confirmed each section. 390px and live signup submission were not re-checked.
+
+## Homepage card and testimonial refinement
+
+Session and product cards on Home now share one card: full-width image on top, title and description, and a ruled footer with the price and action pinned to the bottom, so rows align regardless of title length. Product art is shown uncropped in a square frame. The testimonials section moved below Trust Yourself Retreat and uses the About page data from `src/app/about/testimonials.ts` (shared with the About slider): a featured Erik L. quote plus Georgia P., Shanna S., and Aline G. excerpts. Biome and TypeScript passed. Chrome at 1440px confirmed the card alignment and testimonial layout; 390px was not re-checked.
+
+## Homepage concept
+
+The supplied HTML concept now guides every section below the original homepage hero and menu. The layout uses Adamina and Open Sans, the live Flodesk integration, verified session destinations, and the existing catalog and retreat details. Home uses a compact four-column footer from the HTML concept on #4E2F67. Chrome confirmed the footer layout and anchor targets at 1440px, 390px, and 320px, and the standard footer on About. Biome and TypeScript passed. Chrome at 1440px, 390px, and 320px confirmed the fonts, menu open and Escape, Flodesk rendering, link destinations, and horizontal fit. Live signup delivery remains untested.
+
+The session and shop sections now use matching arched image cards above and below Fear Clear. Chrome confirmed all six images load, the sections fit at 1440px and 390px, and View more products points to the catalog.
+
+## Typography refresh
+
+Headings and quotations now use Adamina (regular 400) and body text, navigation, and controls use Open Sans (variable 300–800 with an italic face), both self-hosted from `src/app/fonts` and loaded through `next/font/local`. The old Geist and Cormorant Garamond files are removed. Display weights were normalized to 400 because Adamina ships a single weight, avoiding synthetic bolding. The production build and Biome passed. [DESIGN.md](DESIGN.md) reflects the new stack.
 
 ## Product detail pages
 

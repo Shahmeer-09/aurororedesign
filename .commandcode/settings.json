@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Shell(curl -sS -A \"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36\" \"https://fonts.googleapis.com/css2?family=Adamina&family=Open+Sans:wght@300..800&display=swap\" --max-time 30)",
+      "Shell(curl -sS -o adamina.woff2 https://fonts.gstatic.com/s/adamina/v22/j8_r6-DH1bjoc-dwi-3UEA.woff2)",
+      "Shell(curl -sS -o open-sans.woff2 https://fonts.gstatic.com/s/opensans/v44/memvYaGs126MiZpBA-UvWbX2vVnXBbObj2OVTS-muw.woff2)",
+      "Shell(curl -sS -A Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36 https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@1,300..800&display=swap --max-time 30)",
+      "Shell(curl -sS -o open-sans-italic.woff2 https://fonts.gstatic.com/s/opensans/v44/memtYaGs126MiZpBA-UFUIcVXSCEkx2cmqvXlWqWuU6F.woff2)",
+      "Shell(curl -sS -o OFL-Adamina.txt https://raw.githubusercontent.com/google/fonts/main/ofl/adamina/OFL.txt)",
+      "Shell(curl -sS -o OFL-OpenSans.txt https://raw.githubusercontent.com/google/fonts/main/ofl/opensans/OFL.txt)"
+    ],
+    "deny": [],
+    "defaultMode": "default"
+  }
+}
