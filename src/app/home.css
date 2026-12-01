@@ -632,6 +632,9 @@ main:has(+ .journal-footer) > :last-child:not(.photo-ending) {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 1 / 1.1;
+  object-fit: cover;
+  object-position: center 20%;
   border-radius: 1rem;
   box-shadow: 0 1.25rem 2.5rem #33222e24;
 }
@@ -656,62 +659,109 @@ main:has(+ .journal-footer) > :last-child:not(.photo-ending) {
 .concept-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.5rem, 4vw, 3.5rem);
-  margin-top: clamp(2.5rem, 5vw, 4rem);
+  gap: clamp(1rem, 2vw, 1.5rem);
+  max-width: 66rem;
+  margin: clamp(1.75rem, 3vw, 2.5rem) auto 0;
+  text-align: start;
 }
 
 .concept-cards li {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.7rem;
+  overflow: hidden;
+  border: 1px solid var(--concept-line);
+  border-radius: 1.1rem;
+  background: var(--concept-light);
+  transition:
+    transform 240ms var(--ease-out, ease),
+    box-shadow 240ms ease;
+}
+
+.concept-cards li:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 1.25rem 2.5rem -1.5rem rgb(61 35 79 / 0.45);
 }
 
 .concept-card-image {
-  width: min(100%, 18rem);
-  aspect-ratio: 5 / 6;
-  display: grid;
-  padding: 0.4rem;
-  border: 1px solid var(--concept-emphasis);
-  border-radius: 50% 50% 0 0 / 42% 42% 0 0;
+  position: relative;
+  width: 100%;
+  background: var(--concept-warm);
 }
 
-.concept-card-image > div {
-  position: relative;
-  overflow: hidden;
-  border-radius: inherit;
+.concept-card-image[data-shape="tall"] {
+  aspect-ratio: 5 / 4;
+}
+
+.concept-card-image[data-shape="square"] {
+  aspect-ratio: 1;
 }
 
 .concept-card-image img {
   object-fit: cover;
 }
 
+.concept-card-image[data-shape="tall"] img {
+  object-position: center 30%;
+}
+
+.concept-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.25rem 1.4rem 1.1rem;
+}
+
 .concept-cards h3 {
-  margin-top: 0.75rem;
+  color: var(--concept-emphasis);
+  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+  line-height: 1.25;
 }
 
 .concept-cards p {
-  max-width: 34ch;
   color: var(--concept-muted);
-}
-
-.concept-cards li > :last-child {
-  margin-top: auto;
+  font-size: 0.9375rem;
+  line-height: 1.6;
 }
 
 .concept-card-action {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
   align-items: center;
-  gap: 0.65rem 1rem;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.4rem;
+  border-top: 1px solid var(--concept-line);
+}
+
+.concept-card-action strong {
+  color: var(--concept-emphasis);
+  font-family: var(--font-adamina), Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+}
+
+.concept-card-action .concept-pill {
+  min-height: 2.25rem;
+  padding: 0.35rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.concept-card-action:not(:has(strong)) .concept-pill {
+  width: 100%;
+}
+
+#testimonials .concept-shop-heading {
+  margin-bottom: 0;
 }
 
 .concept-shop-heading {
   display: flex;
   flex-wrap: wrap;
+  max-width: 66rem;
+  margin-inline: auto;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: flex-end;
   gap: 0.5rem 2rem;
   text-align: start;
 }
@@ -720,48 +770,26 @@ main:has(+ .journal-footer) > :last-child:not(.photo-ending) {
   margin-inline: 0;
 }
 
-.concept-view-more,
-.concept-card-action {
-  font-family: var(--font-adamina), Georgia, serif;
-}
-
 .concept-view-more {
   color: var(--concept-emphasis);
-  font-size: 1.05rem;
-  font-weight: 400;
-}
-
-#shop .concept-cards h3,
-.concept-card-action strong {
-  color: var(--concept-emphasis);
-}
-
-#shop .concept-cards p {
   font-family: var(--font-adamina), Georgia, serif;
-  font-style: italic;
-  line-height: 1.55;
-}
-
-.concept-card-action {
-  margin-top: auto;
-  padding-top: 0.6rem;
-}
-
-.concept-card-action strong {
-  border-inline-end: 1px solid var(--concept-emphasis);
-  padding-inline-end: 1rem;
-  font-size: 1.2rem;
-}
-
-.concept-card-action .concept-pill {
-  border-radius: 0.45rem;
+  font-size: 1.05rem;
   font-weight: 400;
 }
 
 @media (max-width: 767px) {
   .concept-cards {
     grid-template-columns: minmax(0, 1fr);
-    gap: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .concept-cards li {
+    transition: none;
+  }
+
+  .concept-cards li:hover {
+    transform: none;
   }
 }
 
@@ -817,39 +845,6 @@ main:has(+ .journal-footer) > :last-child:not(.photo-ending) {
 .concept-facts dt {
   color: var(--concept-muted);
   font-size: 0.875rem;
-}
-
-.concept-testimonials {
-  align-items: start;
-  margin-top: 2rem;
-}
-
-.concept-testimonials blockquote {
-  font-family: var(--font-adamina), Georgia, serif;
-  font-size: clamp(1.4rem, 2.35vw, 2rem);
-  line-height: 1.45;
-}
-
-.concept-testimonials figure > a {
-  margin-top: 0.55rem;
-}
-
-.concept-testimonials li {
-  display: flex;
-  gap: 0.8rem;
-  align-items: center;
-  padding-block: 0.85rem;
-  border-bottom: 1px solid var(--concept-line);
-}
-
-.concept-testimonials li p {
-  color: var(--concept-muted);
-  font-size: 0.875rem;
-}
-
-.concept-close h2 {
-  max-width: 19ch;
-  font-size: clamp(2.2rem, 4.3vw, 3.5rem);
 }
 
 .concept-footer {
@@ -997,4 +992,300 @@ main:has(+ .journal-footer) > :last-child:not(.photo-ending) {
   .concept-method li p {
     grid-column: 2;
   }
+}
+
+.concept-meditation .meditation-signup .fd-form-content {
+  padding: 0;
+}
+
+.concept-meditation .meditation-signup {
+  min-height: 0;
+}
+
+/* Testimonial showcase */
+.concept-quotes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.concept-quotes > li {
+  display: flex;
+  padding: clamp(1.5rem, 2.5vw, 2rem);
+  border: 1px solid var(--concept-line);
+  border-radius: 1.1rem;
+  background: var(--concept-paper);
+}
+
+.concept-quotes > li.showcase-featured {
+  position: relative;
+  flex-direction: column;
+  grid-column: 1 / -1;
+  padding: 0;
+  border-color: transparent;
+  background: var(--home-purple);
+  color: var(--concept-light);
+}
+
+.concept-quotes figure {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.concept-quotes blockquote {
+  font-family: var(--font-adamina), Georgia, serif;
+  font-size: 1.12rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.home-concept .concept-quotes figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 0;
+  color: inherit;
+}
+
+.concept-quotes figcaption img {
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.concept-quotes figcaption span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+  text-align: start;
+}
+
+.concept-quotes figcaption small {
+  color: var(--concept-muted);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.showcase-featured figcaption small {
+  color: var(--home-lavender);
+}
+
+.showcase-stack {
+  display: grid;
+}
+
+.showcase-panel {
+  grid-area: 1 / 1;
+  padding: clamp(2rem, 4vw, 3.25rem) clamp(2rem, 4vw, 3.25rem) 3.25rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(0.6rem);
+  transition:
+    opacity 700ms ease,
+    transform 700ms var(--ease-out, ease),
+    visibility 0s linear 700ms;
+}
+
+.showcase-panel[data-active] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.showcase-featured .showcase-panel blockquote {
+  max-width: 34ch;
+  font-size: clamp(1.5rem, 2.8vw, 2.35rem);
+  line-height: 1.35;
+}
+
+.showcase-full {
+  display: grid;
+  gap: 0.8rem;
+  max-width: 64ch;
+  max-height: 13rem;
+  overflow-y: auto;
+  padding-inline-end: 0.75rem;
+  scrollbar-color: var(--home-lavender) transparent;
+  scrollbar-width: thin;
+  font-size: 0.975rem;
+  line-height: 1.65;
+}
+
+.showcase-more {
+  margin-inline-start: auto;
+  min-height: 44px;
+  padding: 0.4rem 1.1rem;
+  border: 1px solid var(--home-lavender);
+  border-radius: 100vw;
+  background: transparent;
+  color: var(--concept-light);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 200ms ease;
+}
+
+.showcase-more:hover {
+  background: rgb(255 255 255 / 0.14);
+}
+
+.showcase-dots {
+  position: absolute;
+  inset: auto clamp(2rem, 4vw, 3.25rem) 1.4rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.showcase-dots button {
+  display: grid;
+  align-items: center;
+  width: 3rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.showcase-dots i {
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background:
+    linear-gradient(var(--home-lavender), var(--home-lavender)) left / 0% 100%
+    no-repeat rgb(232 211 250 / 0.3);
+}
+
+.showcase-dots button[aria-pressed="true"] i {
+  background-size: 100% 100%;
+}
+
+.showcase-dots i[data-running] {
+  animation: showcase-progress linear forwards;
+}
+
+@keyframes showcase-progress {
+  from {
+    background-size: 0% 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .concept-quotes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .showcase-more {
+    margin-inline-start: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-panel {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Closing call to action */
+.concept-close {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--concept-ink);
+}
+
+.concept-close-bg {
+  z-index: -1;
+  object-fit: cover;
+}
+
+.concept-close-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.concept-close h2 {
+  max-width: 21ch;
+  font-size: clamp(2rem, 3.9vw, 3.1rem);
+}
+
+.concept-close p {
+  max-width: 46ch;
+  margin-top: 1rem;
+  color: var(--concept-ink);
+}
+
+.concept-close-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  justify-self: end;
+}
+
+@media (max-width: 767px) {
+  .concept-close-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .concept-close-actions {
+    justify-self: start;
+  }
+}
+
+.concept-meditation .meditation-signup .fd-form-content {
+  padding: 0;
+}
+
+.concept-meditation .meditation-signup {
+  min-height: 0;
+}
+
+#testimonials .concept-shop-heading {
+  max-width: none;
+}
+
+/* Tighter vertical rhythm for the lower homepage sections. */
+.concept-meditation,
+.concept-offerings,
+.concept-retreat {
+  padding-block: clamp(3.5rem, 6.5vw, 5.5rem);
+}
+
+.concept-arch-frame {
+  position: relative;
+}
+
+.concept-arch-frame::before {
+  content: "";
+  position: absolute;
+  inset: -0.75rem 0.75rem 0.75rem -0.75rem;
+  border: 1px solid var(--concept-emphasis);
+  border-radius: 50% 50% 0.75rem 0.75rem / 44% 44% 0.75rem 0.75rem;
+  opacity: 0.45;
+}
+
+.concept-arch-frame .concept-arch {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-height: 40rem;
+  box-shadow: 0 1.25rem 2.5rem -1.25rem rgb(61 35 79 / 0.45);
+}
+
+.concept-retreat .concept-arch {
+  object-position: center 68%;
 }

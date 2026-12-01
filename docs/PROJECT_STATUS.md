@@ -1,7 +1,15 @@
 # Project status
 
-- **Last updated** · 2026-11-30
+- **Last updated** · 2026-12-01
 - **Current phase** · Public site pages ready for review
+
+## Homepage layout refinement
+
+Session and product cards are 66rem wide with larger type. Trust Yourself Retreat and Fear Clear now use the arch portrait treatment from Meet Aurora (singing-bowl portrait for the retreat; meadow portrait with an offset outline arch for Fear Clear), the shop, Fear Clear, and retreat sections have tighter vertical padding (up to 5.5rem), and Meet Aurora uses the same outlined arch as Fear Clear. In Testimonials the plum featured card auto-rotates through all four stories (8s, crossfade, progress bars, pauses on hover, focus, expand, and off-screen; no autoplay under reduced motion) with an inline “Read full story” expander; Georgia P., Shanna S., and Aline G. stay below. The closing CTA uses the pink cloud photo with the buttons beside the headline. Biome and TypeScript passed; Chrome at 1440px confirmed each section. 390px and live signup submission were not re-checked.
+
+## Homepage card and testimonial refinement
+
+Session and product cards on Home now share one card: full-width image on top, title and description, and a ruled footer with the price and action pinned to the bottom, so rows align regardless of title length. Product art is shown uncropped in a square frame. The testimonials section moved below Trust Yourself Retreat and uses the About page data from `src/app/about/testimonials.ts` (shared with the About slider): a featured Erik L. quote plus Georgia P., Shanna S., and Aline G. excerpts. Biome and TypeScript passed. Chrome at 1440px confirmed the card alignment and testimonial layout; 390px was not re-checked.
 
 ## Homepage concept
 

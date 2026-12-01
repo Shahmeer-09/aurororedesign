@@ -2,6 +2,8 @@ import Image from "next/image";
 import { HeroMotion } from "./_components/hero-motion";
 import { MeditationForm } from "./_components/meditation-form";
 import { SiteHeader } from "./_components/site-chrome";
+import { TestimonialShowcase } from "./_components/testimonial-showcase";
+import { testimonials } from "./about/testimonials";
 import { getProductsPage } from "./products/catalog";
 import { sessionHref, sessions } from "./services/sessions";
 import { siteLinks } from "./site-links";
@@ -21,16 +23,6 @@ const movements = [
   ],
 ];
 
-const clients = [
-  ["Georgia P.", "She guided me with love toward my healing.", "georgia"],
-  [
-    "Shanna S.",
-    "You can just feel the difference walking into any space that she has created.",
-    "shanna",
-  ],
-  ["Aline G.", "Her meditations are out of this world!", "aline"],
-];
-
 const sessionImages: Record<string, string> = {
   "bio-magnetic": "guided-meditation.webp",
   "heart-intelligence": "heart-meditation.webp",
@@ -46,12 +38,16 @@ const recordingPreviews: Record<string, string> = {
     "Three sessions on grounding, heart resonance, and abundance.",
 };
 
-function OfferingImage({ src }: { src: string }) {
+function OfferingImage({
+  src,
+  shape,
+}: {
+  src: string;
+  shape: "tall" | "square";
+}) {
   return (
-    <div className="concept-card-image">
-      <div>
-        <Image src={src} alt="" fill sizes="(min-width: 768px) 18rem, 75vw" />
-      </div>
+    <div className="concept-card-image" data-shape={shape}>
+      <Image src={src} alt="" fill sizes="(min-width: 768px) 22rem, 90vw" />
     </div>
   );
 }
@@ -89,7 +85,7 @@ export default async function Home() {
         <div className="home-concept">
           <section className="concept-section concept-warm" id="about">
             <div className="concept-wrap concept-split concept-about">
-              <figure>
+              <figure className="concept-arch-frame">
                 <Image
                   className="concept-arch"
                   src="/aurora/home-aurora.webp"
@@ -165,17 +161,22 @@ export default async function Home() {
                 {sessions.map(({ id, name, slug, description }) => (
                   <li key={name}>
                     <OfferingImage
+                      shape="tall"
                       src={`/aurora/services/${sessionImages[slug]}`}
                     />
-                    <h3>{name}</h3>
-                    <p>{description}</p>
-                    <a
-                      className="concept-pill"
-                      aria-label={id ? `Book ${name}` : `Ask about ${name}`}
-                      href={sessionHref(id)}
-                    >
-                      {id ? "Book this session" : "Ask about this session"}
-                    </a>
+                    <div className="concept-card-body">
+                      <h3>{name}</h3>
+                      <p>{description}</p>
+                    </div>
+                    <div className="concept-card-action">
+                      <a
+                        className="concept-pill"
+                        aria-label={id ? `Book ${name}` : `Ask about ${name}`}
+                        href={sessionHref(id)}
+                      >
+                        {id ? "Book this session" : "Ask about this session"}
+                      </a>
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -187,15 +188,7 @@ export default async function Home() {
             id="meditation"
           >
             <div id="free-gift" className="concept-wrap concept-split">
-              <Image
-                className="concept-meditation-art"
-                src="/aurora/fear-clear.webp"
-                width={598}
-                height={600}
-                alt="Fear Clear artwork, a woman rising above the clouds toward the light"
-                sizes="(min-width: 901px) 42vw, 90vw"
-              />
-              <div className="concept-copy">
+               <div className="concept-copy">
                 <h2>
                   What would you do <em>without the weight of fear?</em>
                 </h2>
@@ -204,9 +197,20 @@ export default async function Home() {
                   meditation to help you make room for clarity, calm, and
                   courage.
                 </p>
-                <p>Sign up to receive the meditation by email.</p>
+
                 <MeditationForm />
               </div>
+              <div className="concept-arch-frame">
+                <Image
+                  className="concept-arch"
+                  src="/aurora/contact-portrait.webp"
+                  width={502}
+                  height={744}
+                  alt="Aurora standing in a sunlit meadow"
+                  sizes="(min-width: 901px) 38vw, 90vw"
+                />
+              </div>
+             
             </div>
           </section>
 
@@ -234,9 +238,14 @@ export default async function Home() {
                   .slice(0, 3)
                   .map(({ slug, title, description, price }) => (
                     <li key={slug}>
-                      <OfferingImage src={`/aurora/products/${slug}.webp`} />
-                      <h3>{title}</h3>
-                      <p>{recordingPreviews[slug] ?? description}</p>
+                      <OfferingImage
+                        shape="square"
+                        src={`/aurora/products/${slug}.webp`}
+                      />
+                      <div className="concept-card-body">
+                        <h3>{title}</h3>
+                        <p>{recordingPreviews[slug] ?? description}</p>
+                      </div>
                       <div className="concept-card-action">
                         <strong>${price}</strong>
                         <a
@@ -296,62 +305,53 @@ export default async function Home() {
               </div>
               <Image
                 className="concept-arch"
-                src="/aurora/contact-portrait.webp"
-                width={502}
-                height={744}
-                alt="Aurora standing in a sunlit meadow"
+                src="/aurora/services/aurora.webp"
+                width={780}
+                height={1170}
+                alt="Aurora playing a crystal singing bowl in the forest light"
                 sizes="(min-width: 901px) 38vw, 90vw"
               />
             </div>
           </section>
 
-          <section className="concept-section" id="testimonials">
+          <section className="concept-section concept-light" id="testimonials">
             <div className="concept-wrap">
-              <h2>
-                From the people who’ve <em>sat with me</em>
-              </h2>
-              <div className="concept-split concept-testimonials">
-                <figure>
-                  <blockquote>
-                    “She has an extremely powerful gift, and I would have to say
-                    this was one of the most poignant spiritual experiences of
-                    my life.”
-                  </blockquote>
-                  <figcaption>Erik L.</figcaption>
-                  <a className="concept-link" href={siteLinks.about}>
-                    Read more client stories
-                  </a>
-                </figure>
-                <ul>
-                  {clients.map(([name, , portrait]) => (
-                    <li key={name}>
-                      <Image
-                        src={`/aurora/testimonials/${portrait}.webp`}
-                        width={44}
-                        height={44}
-                        alt=""
-                      />
-                      <div>
-                        <strong>{name}</strong>
-                        <p>Private session client</p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
+              <div className="concept-shop-heading">
+                <h2>
+                  From the people who’ve <em>sat with me</em>
+                </h2>
+                <a
+                  className="concept-link concept-view-more"
+                  href={siteLinks.about}
+                >
+                  Read full stories
+                </a>
               </div>
+              <TestimonialShowcase
+                stories={testimonials.map((t) => ({ ...t }))}
+              />
             </div>
           </section>
 
-          <section className="concept-section concept-warm concept-close">
-            <div className="concept-wrap concept-copy">
-              <h2>
-                Your soul has already arrived. <em>Begin your journey.</em>
-              </h2>
-              <p>
-                You only need to remember who you already are. You don’t have to
-                do it alone.
-              </p>
-              <div className="concept-actions">
+          <section className="concept-section concept-close">
+            <Image
+              className="concept-close-bg"
+              src="/aurora/CTAimages/pexels-mdsnmdsnmdsn-1831234.jpg"
+              alt=""
+              fill
+              sizes="100vw"
+            />
+            <div className="concept-wrap concept-close-grid">
+              <div>
+                <h2>
+                  Your soul has already arrived. <em>Begin your journey.</em>
+                </h2>
+                <p>
+                  You only need to remember who you already are. You don’t have
+                  to do it alone.
+                </p>
+              </div>
+              <div className="concept-close-actions">
                 <a className="concept-pill" href="#sessions">
                   Book a Session
                 </a>
