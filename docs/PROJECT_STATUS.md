@@ -3,6 +3,11 @@
 - **Last updated** · 2026-12-01
 - **Current phase** · Public site pages ready for review
 
+## Homepage polish
+
+- Larger hero and menu logo, lighter purple menu curtain, icons on homepage and menu buttons (`_components/icon.tsx`), ghost-outline secondary links, borderless shadowed cards with the action button on the right, white marquee, method rows restored with larger numerals, section borders removed.
+- Checked: Biome, tsc, Chrome at 1440px. 390px not re-checked.
+
 ## Homepage layout refinement
 
 Session and product cards are 66rem wide with larger type. Trust Yourself Retreat and Fear Clear now use the arch portrait treatment from Meet Aurora (singing-bowl portrait for the retreat; meadow portrait with an offset outline arch for Fear Clear), the shop, Fear Clear, and retreat sections have tighter vertical padding (up to 5.5rem), and Meet Aurora uses the same outlined arch as Fear Clear. In Testimonials the plum featured card auto-rotates through all four stories (8s, crossfade, progress bars, pauses on hover, focus, expand, and off-screen; no autoplay under reduced motion) with an inline “Read full story” expander; Georgia P., Shanna S., and Aline G. stay below. The closing CTA uses the pink cloud photo with the buttons beside the headline. Biome and TypeScript passed; Chrome at 1440px confirmed each section. 390px and live signup submission were not re-checked.

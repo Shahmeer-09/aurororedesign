@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { HeroMotion } from "./_components/hero-motion";
+import { Icon } from "./_components/icon";
 import { MeditationForm } from "./_components/meditation-form";
 import { SiteHeader } from "./_components/site-chrome";
 import { TestimonialShowcase } from "./_components/testimonial-showcase";
@@ -115,10 +116,10 @@ export default async function Home() {
                 <p className="concept-signature">— Aurora Luna Star</p>
                 <div className="concept-actions">
                   <a className="concept-pill" href="#sessions">
-                    Explore sessions
+                    Explore sessions <Icon name="arrow" />
                   </a>
                   <a className="concept-link" href={siteLinks.about}>
-                    Read my story
+                    <Icon name="book" /> Read my story
                   </a>
                 </div>
               </div>
@@ -174,6 +175,7 @@ export default async function Home() {
                         aria-label={id ? `Book ${name}` : `Ask about ${name}`}
                         href={sessionHref(id)}
                       >
+                        <Icon name={id ? "calendar" : "chat"} />
                         {id ? "Book this session" : "Ask about this session"}
                       </a>
                     </div>
@@ -229,7 +231,7 @@ export default async function Home() {
                   className="concept-link concept-view-more"
                   href={siteLinks.products}
                 >
-                  View more products
+                  View more products <Icon name="arrow" />
                 </a>
               </div>
               <ul className="concept-cards">
@@ -252,7 +254,7 @@ export default async function Home() {
                           href={`/products/${slug}`}
                           aria-label={`View ${title}`}
                         >
-                          View product
+                          View product <Icon name="arrow" />
                         </a>
                       </div>
                     </li>
@@ -292,13 +294,13 @@ export default async function Home() {
                     className="concept-pill"
                     href={`/products/${retreat.slug}`}
                   >
-                    View retreat details
+                    View retreat details <Icon name="arrow" />
                   </a>
                   <a
                     className="concept-link"
                     href={`/products/${deposit.slug}`}
                   >
-                    View deposit option
+                    <Icon name="calendar" /> View deposit option
                   </a>
                 </div>
               </div>
@@ -323,7 +325,7 @@ export default async function Home() {
                   className="concept-link concept-view-more"
                   href={siteLinks.about}
                 >
-                  Read full stories
+                  <Icon name="book" /> Read full stories
                 </a>
               </div>
               <TestimonialShowcase
@@ -352,10 +354,10 @@ export default async function Home() {
               </div>
               <div className="concept-close-actions">
                 <a className="concept-pill" href="#sessions">
-                  Book a Session
+                  <Icon name="calendar" /> Book a Session
                 </a>
                 <a className="concept-link" href="#meditation">
-                  Start free with Fear Clear
+                  <Icon name="sparkles" /> Start free with Fear Clear
                 </a>
               </div>
             </div>

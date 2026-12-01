@@ -3,6 +3,7 @@
 import gsap from "gsap";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { Icon } from "@/app/_components/icon";
 import { bookingAnchor, navigation, siteLinks } from "@/app/site-links";
 
 const artwork: Record<string, string> = {
@@ -135,16 +136,24 @@ export function KineticNavigation() {
                 {open && (
                   <div
                     key={preview}
-                    style={{ backgroundImage: `url(/aurora/${preview})` }}
+                    style={{
+                      backgroundImage: `url(/aurora/${preview})`,
+                      backgroundPosition:
+                        preview === artwork["/media"]
+                          ? "85% center"
+                          : undefined,
+                    }}
                   />
                 )}
               </div>
             </div>
             <div className="gate-bottom">
               <a href={bookingAnchor} onClick={() => dialog.current?.close()}>
-                Book a Session
+                <Icon name="calendar" /> Book a Session
               </a>
-              <a href={siteLinks.cart}>Cart</a>
+              <a href={siteLinks.cart}>
+                <Icon name="cart" /> Cart
+              </a>
             </div>
           </div>
         </div>
