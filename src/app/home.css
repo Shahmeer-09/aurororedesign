@@ -1471,3 +1471,266 @@ main:has(+ .journal-footer) > :last-child:not(.photo-ending) {
     font-size: 0.9375rem;
   }
 }
+
+/* Round 2026-12: spacing, centring and button fit across breakpoints. */
+.concept-card-action strong {
+  font-size: 1rem;
+}
+
+@media (max-width: 600px) {
+  .home-concept h2 {
+    max-width: none;
+  }
+
+  .concept-card-action {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 0.6rem;
+    text-align: center;
+  }
+
+  .concept-card-action .concept-pill,
+  .concept-card-action:not(:has(strong)) .concept-pill {
+    width: 100%;
+  }
+
+  .concept-card-action:not(:has(strong)) .concept-pill {
+    width: 100%;
+  }
+
+  .concept-actions {
+    justify-content: stretch;
+  }
+
+  .concept-actions :is(.concept-pill, .concept-link) {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+
+  .concept-method li {
+    padding-block: 1rem;
+  }
+
+  .concept-method {
+    margin-top: 1.25rem;
+  }
+
+  .concept-meditation .meditation-signup {
+    margin-top: 0.75rem;
+  }
+
+  .concept-shop-heading {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .concept-shop-heading :is(h2, .concept-lede) {
+    margin-inline: auto;
+  }
+
+  .concept-shop-heading .concept-view-more {
+    justify-content: center;
+  }
+
+  .concept-close-grid {
+    text-align: center;
+    justify-items: center;
+  }
+
+  .concept-close-actions {
+    align-items: center;
+    width: 100%;
+    justify-self: center;
+  }
+
+  .concept-close-actions .concept-pill {
+    width: 90%;
+    justify-content: center;
+  }
+
+  .concept-close-actions .concept-link {
+    justify-content: center;
+  }
+
+  .concept-close p {
+    margin-inline: auto;
+  }
+}
+
+.concept-close h2 em {
+  display: block;
+}
+
+@media (min-width: 601px) {
+  .concept-close-grid {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+
+  .concept-close h2 {
+    max-width: none;
+  }
+
+  .concept-close p {
+    margin-inline: auto;
+  }
+
+  .concept-close-actions {
+    justify-self: center;
+    align-items: center;
+  }
+}
+
+/* Link sits above the solid button in the closing call to action. */
+.concept-close-actions {
+  flex-direction: column-reverse;
+  align-items: center;
+}
+
+/* Product cards keep price and button on one row; only the price grows. */
+@media (max-width: 600px) {
+  .concept-card-action:has(strong) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    text-align: start;
+  }
+
+  .concept-card-action:has(strong) .concept-pill {
+    width: auto;
+  }
+
+  .concept-card-action strong {
+    font-size: 1.35rem;
+  }
+}
+
+/* Method on small screens: no closing rule and tighter section bottom. */
+@media (max-width: 600px) {
+  .concept-method li:last-child {
+    border-bottom: 0;
+  }
+
+  #method.concept-section {
+    padding-block: 2.5rem 1.25rem;
+  }
+}
+
+/* Fear Clear on small screens: heading fills the column and sits closer to the form. */
+@media (max-width: 600px) {
+  .concept-meditation h2 {
+    text-wrap: wrap;
+    font-size: 2.4rem;
+  }
+
+  .concept-meditation .concept-copy > p {
+    margin-bottom: 0;
+  }
+
+  .concept-meditation .meditation-signup {
+    margin-top: 0.5rem;
+    min-height: 0;
+  }
+}
+
+/* Closing CTA: compact, with both actions on one row on larger screens. */
+.concept-close {
+  padding-block: clamp(2.25rem, 4vw, 3.5rem);
+}
+
+@media (min-width: 601px) {
+  .concept-close-grid {
+    gap: 1.25rem;
+  }
+
+  .concept-close-actions {
+    flex-direction: row-reverse;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+}
+
+/* Closing CTA: solid button for the free start, ghost outline for booking. */
+.concept-close .concept-close-actions .concept-link {
+  padding: 0.65rem 1.35rem;
+  border: 1px solid var(--home-purple);
+  border-radius: 100vw;
+  background: var(--home-purple);
+  color: var(--concept-light);
+  text-decoration: none;
+}
+
+.concept-close .concept-close-actions .concept-link:hover {
+  border-color: var(--home-purple-dark);
+  background: var(--home-purple-dark);
+  color: var(--concept-light);
+}
+
+.concept-close .concept-close-actions .concept-pill {
+  border: 1px solid var(--home-purple);
+  background: transparent;
+  color: var(--home-purple-dark);
+}
+
+.concept-close .concept-close-actions .concept-pill:hover {
+  border-color: var(--home-purple);
+  background: var(--home-purple);
+  color: var(--concept-light);
+}
+
+/* Method on larger screens: tighter gap before the sessions heading. */
+@media (min-width: 601px) {
+  #method.concept-section {
+    padding-bottom: clamp(1.5rem, 2.5vw, 2.25rem);
+  }
+}
+
+/* Wider section buttons, and a matched pair of closing CTA buttons on phones. */
+.concept-view-more {
+  min-width: 16rem;
+  justify-content: center;
+  padding: 0.65rem 2rem;
+  border: 1px solid var(--home-purple);
+  border-radius: 100vw;
+  text-decoration: none;
+}
+
+.concept-view-more:hover {
+  background: var(--home-purple);
+  color: var(--concept-light);
+}
+
+@media (max-width: 600px) {
+  .concept-view-more {
+    min-width: 0;
+    width: 90%;
+    max-width: 22rem;
+    margin-inline: auto;
+  }
+
+  .concept-close-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .concept-close-actions .concept-pill,
+  .concept-close-actions .concept-link {
+    width: 90%;
+    max-width: 22rem;
+    justify-content: center;
+  }
+}
+
+/* Product card price: larger on every screen size. */
+.concept-card-action strong {
+  font-size: 1.4rem;
+}
+
+@media (max-width: 600px) {
+  .concept-card-action:has(strong) strong {
+    font-size: 1.5rem;
+  }
+}

@@ -168,7 +168,7 @@ export function SiteFooter() {
           </div>
         </nav>
         <p className="concept-footer-credit">
-          © Aurora Luna Star. All rights reserved.
+          © 2026 Aurora Luna Star. All rights reserved.
         </p>
       </div>
       <p className="footer-credit">© Aurora Luna Star · Made with ♥</p>

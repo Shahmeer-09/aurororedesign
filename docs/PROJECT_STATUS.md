@@ -6,7 +6,8 @@
 ## Homepage polish
 
 - Larger hero and menu logo, lighter purple menu curtain, icons on homepage and menu buttons (`_components/icon.tsx`), ghost-outline secondary links, borderless shadowed cards with the action button on the right, white marquee, method rows restored with larger numerals, section borders removed.
-- Checked: Biome, tsc, Chrome at 1440px. 390px not re-checked.
+- Small-screen pass: Fear Clear heading fills the column on phones and sits closer to the form; method section drops its last divider and has less bottom space on phones; full-width session card buttons, product cards keep price and button on one row with a larger price (1.4rem desktop, 1.5rem phones), centred Readings and testimonial headings, closing CTA with link above a 90% solid button, footer copyright 2026.
+- Checked: Biome, tsc, Chrome at 1440px and 390px for product cards. Closing CTA at 390px and the About and retreat buttons were not re-checked after the last edit.
 
 ## Homepage layout refinement
 
