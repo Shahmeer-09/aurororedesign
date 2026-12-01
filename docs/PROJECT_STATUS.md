@@ -1,7 +1,17 @@
 # Project status
 
-- **Last updated** · 2026-11-27
+- **Last updated** · 2026-11-30
 - **Current phase** · Public site pages ready for review
+
+## Homepage concept
+
+The supplied HTML concept now guides every section below the original homepage hero and menu. The layout uses Adamina and Open Sans, the live Flodesk integration, verified session destinations, and the existing catalog and retreat details. Home uses a compact four-column footer from the HTML concept on #4E2F67. Chrome confirmed the footer layout and anchor targets at 1440px, 390px, and 320px, and the standard footer on About. Biome and TypeScript passed. Chrome at 1440px, 390px, and 320px confirmed the fonts, menu open and Escape, Flodesk rendering, link destinations, and horizontal fit. Live signup delivery remains untested.
+
+The session and shop sections now use matching arched image cards above and below Fear Clear. Chrome confirmed all six images load, the sections fit at 1440px and 390px, and View more products points to the catalog.
+
+## Typography refresh
+
+Headings and quotations now use Adamina (regular 400) and body text, navigation, and controls use Open Sans (variable 300–800 with an italic face), both self-hosted from `src/app/fonts` and loaded through `next/font/local`. The old Geist and Cormorant Garamond files are removed. Display weights were normalized to 400 because Adamina ships a single weight, avoiding synthetic bolding. The production build and Biome passed. [DESIGN.md](DESIGN.md) reflects the new stack.
 
 ## Product detail pages
 

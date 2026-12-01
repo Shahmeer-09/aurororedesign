@@ -779,6 +779,7 @@ body:has(:is(.shop-edition, .product-detail)) > .gate-overlay .gate-wordmark {
     font-size: clamp(2.8rem, 10vw, 4rem);
   }
 }
+
 @media (max-width: 767px) {
   .portrait-opening .about-portrait {
     height: 5.5rem;

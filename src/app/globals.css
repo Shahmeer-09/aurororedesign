@@ -49,8 +49,8 @@
   --color-field-fill: var(--field-fill);
   --color-field-line: var(--field-line);
   --color-footer-fill: var(--footer-fill);
-  --font-sans: var(--font-geist), sans-serif;
-  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-open-sans), sans-serif;
+  --font-display: var(--font-adamina), Georgia, serif;
 }
 
 @layer base {
@@ -58,7 +58,7 @@
   h2,
   h3,
   blockquote {
-    @apply font-display font-medium;
+    @apply font-display font-normal;
   }
 
   h2 {
