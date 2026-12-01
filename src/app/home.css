@@ -1343,3 +1343,131 @@ main:has(+ .journal-footer) > :last-child:not(.photo-ending) {
 .concept-retreat .concept-actions {
   justify-content: space-between;
 }
+
+/* Small screens */
+@media (max-width: 900px) {
+  .concept-meditation .concept-split > .concept-arch-frame,
+  .concept-retreat .concept-split > .concept-arch {
+    order: -1;
+    justify-self: center;
+  }
+
+  .concept-retreat .concept-copy {
+    text-align: center;
+  }
+
+  .concept-retreat .concept-actions {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .concept-actions,
+  .concept-retreat .concept-actions {
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .concept-actions :is(.concept-pill, .concept-link) {
+    padding-inline: 0.9rem;
+    font-size: 0.8125rem;
+  }
+
+  .concept-about .concept-actions {
+    justify-content: flex-start;
+  }
+
+  .concept-close .concept-wrap {
+    text-align: center;
+  }
+
+  .concept-close h2,
+  .concept-close p {
+    margin-inline: auto;
+  }
+
+  .concept-close-actions {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+    justify-self: center;
+    gap: 0.5rem;
+  }
+
+  .concept-close-actions :is(.concept-pill, .concept-link) {
+    padding-inline: 0.9rem;
+    font-size: 0.8125rem;
+  }
+
+  .concept-view-more {
+    min-height: 2.5rem;
+    padding: 0.4rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .concept-cards li {
+    text-align: center;
+  }
+
+  .concept-card-action .concept-pill {
+    min-height: 3rem;
+    font-size: 0.9375rem;
+  }
+
+  .home-concept .showcase-featured figcaption {
+    flex-wrap: nowrap;
+    gap: 0.6rem;
+  }
+
+  .showcase-featured figcaption img {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .showcase-featured figcaption span {
+    min-width: 0;
+    font-size: 0.875rem;
+  }
+
+  .showcase-more {
+    min-height: 2.5rem;
+    margin-inline-start: auto;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .gate-shell {
+    width: 100%;
+    height: 100dvh;
+  }
+
+  .gate-paper {
+    min-height: 100dvh;
+  }
+}
+
+@media (max-width: 600px) {
+  .concept-actions :is(.concept-pill, .concept-link),
+  .concept-close-actions :is(.concept-pill, .concept-link) {
+    gap: 0.4rem;
+    padding-inline: 0.75rem;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  .concept-actions .concept-icon,
+  .concept-close-actions .concept-icon {
+    width: 1em;
+    height: 1em;
+  }
+}
+
+@media (min-width: 601px) {
+  .concept-card-action .concept-pill {
+    min-height: 2.75rem;
+    padding: 0.5rem 1.35rem;
+    font-size: 0.9375rem;
+  }
+}
