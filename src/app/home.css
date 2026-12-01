@@ -404,7 +404,6 @@ main:has(+ .journal-footer) > :last-child:not(.photo-ending) {
 
 .concept-section {
   padding-block: clamp(3.75rem, 7vw, 6rem);
-  border-top: 1px solid var(--concept-line);
 }
 
 .home-concept h2 {
@@ -585,29 +584,30 @@ main:has(+ .journal-footer) > :last-child:not(.photo-ending) {
 
 .concept-method li {
   display: grid;
-  gap: clamp(0.75rem, 3vw, 2.25rem);
-  align-items: start;
-  padding-block: 1.65rem;
+  grid-template-columns: 6rem minmax(10rem, 0.7fr) minmax(0, 1.3fr);
+  gap: clamp(0.75rem, 3vw, 2.5rem);
+  align-items: center;
+  padding-block: clamp(1.75rem, 3vw, 2.5rem);
   border-bottom: 1px solid var(--concept-line);
-}
-
-.concept-method li {
-  grid-template-columns: 4rem minmax(9rem, 0.65fr) minmax(0, 1.35fr);
 }
 
 .concept-method li > span {
   color: var(--concept-emphasis);
   font-family: var(--font-adamina), Georgia, serif;
   font-style: italic;
-  line-height: 1.2;
+  font-size: clamp(2.75rem, 4.5vw, 3.75rem);
+  line-height: 1;
 }
 
-.concept-method li > span {
-  font-size: 2rem;
+.concept-method h3 {
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  line-height: 1.15;
 }
 
 .concept-method p {
-  max-width: 58ch;
+  max-width: 52ch;
+  font-size: 1.0625rem;
+  line-height: 1.7;
   color: var(--concept-muted);
 }
 
@@ -986,7 +986,8 @@ main:has(+ .journal-footer) > :last-child:not(.photo-ending) {
   }
 
   .concept-method li {
-    grid-template-columns: 2.2rem 1fr;
+    grid-template-columns: 3rem 1fr;
+    align-items: start;
   }
 
   .concept-method li p {

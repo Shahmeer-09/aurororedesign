@@ -39,7 +39,7 @@ Booking, commerce, and the remaining live pages remain on their current systems.
 
 - The hero, navigation, and footer fit at mobile, tablet, and desktop widths. The homepage hero centers its copy and buttons.
 - The menu works by keyboard and closes with Escape. Booking and meditation links reach their intended destinations.
-- The video loops on mobile, tablet, and desktop, with a poster fallback. Visitors who prefer reduced motion see a static presentation. A specialty marquee separates the full-height opening from the meditation signup.
+- The video loops on mobile, tablet, and desktop, with a poster fallback. Visitors who prefer reduced motion see a static presentation. Meet Aurora follows the video opening.
 - The Flodesk form can load and report errors. Confirm delivery with an approved test address before launch.
 
 See [project status](PROJECT_STATUS.md) for the current handoff.

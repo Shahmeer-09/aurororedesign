@@ -188,7 +188,7 @@ export default async function Home() {
             id="meditation"
           >
             <div id="free-gift" className="concept-wrap concept-split">
-               <div className="concept-copy">
+              <div className="concept-copy">
                 <h2>
                   What would you do <em>without the weight of fear?</em>
                 </h2>
@@ -210,7 +210,6 @@ export default async function Home() {
                   sizes="(min-width: 901px) 38vw, 90vw"
                 />
               </div>
-             
             </div>
           </section>
 
