@@ -925,6 +925,8 @@ main:has(+ .journal-footer) > :last-child:not(.photo-ending) {
 }
 
 .concept-footer-brand img {
+  width: min(100%, 15rem);
+  height: auto;
   margin-bottom: 0.8rem;
 }
 
@@ -1733,4 +1735,549 @@ main:has(+ .journal-footer) > :last-child:not(.photo-ending) {
   .concept-card-action:has(strong) strong {
     font-size: 1.5rem;
   }
+}
+
+/* Phones and tablets: a lighter, quieter pass below the hero. Smaller type,
+   shorter images, compact cards and softer shadows. */
+@media (max-width: 900px) {
+  .home-concept {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .concept-section,
+  .concept-meditation,
+  .concept-offerings,
+  .concept-retreat {
+    padding-block: 2.75rem;
+  }
+
+  .home-concept h2,
+  .concept-meditation h2,
+  .concept-close h2 {
+    font-size: clamp(1.7rem, 4.2vw, 2.15rem);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .concept-lede,
+  .concept-copy > p {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+  }
+
+  .concept-split {
+    gap: 1.75rem;
+  }
+
+  /* Portraits: smaller arches so the copy shows sooner. */
+  .concept-arch-frame,
+  .concept-retreat .concept-split > .concept-arch {
+    width: min(72%, 16rem);
+    justify-self: center;
+  }
+
+  .concept-arch-frame::before {
+    inset: -0.5rem 0.5rem 0.5rem -0.5rem;
+  }
+
+  .concept-arch-frame .concept-arch,
+  .concept-retreat .concept-arch {
+    box-shadow: 0 0.75rem 1.5rem -1rem rgb(61 35 79 / 0.35);
+  }
+
+  .concept-copy .concept-signature {
+    font-size: 1.05rem;
+  }
+
+  /* Buttons */
+  .concept-pill,
+  .concept-link,
+  .concept-card-action .concept-pill,
+  .concept-view-more {
+    min-height: 2.75rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .concept-view-more {
+    font-family: inherit;
+  }
+
+  .concept-actions {
+    margin-top: 1.25rem;
+  }
+
+  /* Method */
+  .concept-method li {
+    grid-template-columns: 2.25rem 1fr;
+    gap: 0.25rem 0.75rem;
+    padding-block: 0.9rem;
+  }
+
+  .concept-method li > span {
+    font-size: 1.5rem;
+  }
+
+  .concept-method h3 {
+    font-size: 1.2rem;
+  }
+
+  .concept-method p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  /* Cards: shorter images, tighter bodies, soft border instead of a heavy shadow. */
+  .concept-cards {
+    gap: 0.875rem;
+    margin-top: 1.5rem;
+  }
+
+  .concept-cards li {
+    border: 1px solid var(--concept-line);
+    border-radius: 0.875rem;
+    box-shadow: 0 0.5rem 1.25rem -1rem rgb(61 35 79 / 0.3);
+    text-align: start;
+  }
+
+  .concept-cards li:hover {
+    transform: none;
+  }
+
+  .concept-card-image[data-shape="tall"] {
+    aspect-ratio: 16 / 9;
+  }
+
+  .concept-card-body {
+    gap: 0.35rem;
+    padding: 0.9rem 1rem 0.75rem;
+  }
+
+  .concept-cards h3 {
+    font-size: 1.1rem;
+  }
+
+  .concept-cards p {
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  .concept-card-action {
+    padding: 0 1rem 1rem;
+  }
+
+  /* Product cards: compact row with a thumbnail beside the text. */
+  #shop .concept-cards li {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 0.875rem;
+    padding: 0.75rem;
+  }
+
+  #shop .concept-card-image {
+    grid-row: 1 / 3;
+    align-self: start;
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+
+  #shop .concept-card-body {
+    padding: 0.1rem 0 0.4rem;
+  }
+
+  #shop .concept-cards h3 {
+    font-size: 1rem;
+  }
+
+  #shop .concept-cards p {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 0.8125rem;
+  }
+
+  #shop .concept-card-action {
+    gap: 0.5rem;
+    padding: 0;
+  }
+
+  #shop .concept-card-action:has(strong) strong {
+    font-size: 1.1rem;
+  }
+
+  #shop .concept-card-action .concept-pill {
+    min-height: 2.25rem;
+    padding: 0.3rem 0.85rem;
+    font-size: 0.75rem;
+  }
+
+  /* Retreat */
+  .concept-facts dd,
+  .concept-facts dt {
+    font-size: 0.875rem;
+  }
+
+  /* Testimonials */
+  .concept-quotes {
+    gap: 0.875rem;
+    margin-top: 1.5rem;
+  }
+
+  .concept-quotes > li {
+    padding: 1.25rem;
+    border-radius: 0.875rem;
+  }
+
+  .concept-quotes figure {
+    gap: 1rem;
+  }
+
+  .concept-quotes blockquote {
+    font-size: 0.975rem;
+    line-height: 1.55;
+  }
+
+  .showcase-panel {
+    padding: 1.5rem 1.25rem 3rem;
+  }
+
+  .showcase-featured .showcase-panel blockquote {
+    font-size: 1.15rem;
+    line-height: 1.45;
+  }
+
+  .showcase-full {
+    font-size: 0.875rem;
+  }
+
+  .showcase-dots {
+    inset: auto 1.25rem 1rem;
+  }
+
+  .showcase-dots button {
+    width: 2.25rem;
+  }
+
+  /* Closing call to action */
+  .concept-close p {
+    font-size: 0.9375rem;
+  }
+}
+
+/* Softer emphasis in body copy on phones and tablets. */
+@media (max-width: 900px) {
+  .concept-copy strong {
+    font-weight: 600;
+  }
+}
+
+/* Tablets: narrower column and a three-part method row. */
+@media (min-width: 601px) and (max-width: 900px) {
+  .concept-wrap {
+    width: min(100% - 4rem, 44rem);
+  }
+
+  .concept-cards {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 44rem;
+  }
+
+  #shop .concept-cards li {
+    grid-template-columns: 7rem minmax(0, 1fr);
+    column-gap: 1.1rem;
+    padding: 0.9rem;
+  }
+
+  .concept-method li {
+    grid-template-columns: 3rem 10rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+
+  .concept-method li p {
+    grid-column: auto;
+  }
+
+  .concept-view-more {
+    min-width: 0;
+  }
+}
+
+/* Tablets: centre About and Fear Clear copy under their centred portraits. */
+@media (min-width: 601px) and (max-width: 900px) {
+  .concept-about .concept-copy,
+  .concept-meditation .concept-copy {
+    max-width: 36rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .concept-about .concept-copy h2,
+  .concept-meditation .concept-copy h2,
+  .concept-about .concept-copy > p,
+  .concept-meditation .concept-copy > p {
+    margin-inline: auto;
+  }
+
+  .concept-about .concept-actions {
+    justify-content: center;
+  }
+
+  .concept-meditation .meditation-signup {
+    margin-inline: auto;
+    text-align: start;
+  }
+}
+
+/* Tablets: centre the Readings heading to match the sessions heading. */
+@media (min-width: 601px) and (max-width: 900px) {
+  #shop .concept-shop-heading {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  #shop .concept-shop-heading :is(h2, .concept-lede) {
+    margin-inline: auto;
+  }
+}
+
+/* Card buttons never wrap onto a second line. */
+.concept-card-action .concept-pill {
+  white-space: nowrap;
+}
+
+/* Narrow desktops: three columns are tight, so card buttons shrink a step. */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .concept-card-action .concept-pill {
+    gap: 0.45rem;
+    padding-inline: 0.9rem;
+    font-size: 0.8125rem;
+  }
+}
+
+/* Session cards keep the large-screen card (image on top, centred button)
+   at every size. Medium screens: three compact columns, or two with the
+   last card centred on narrower tablets. */
+@media (min-width: 601px) and (max-width: 900px) {
+  #sessions .concept-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.875rem;
+    max-width: none;
+  }
+
+  #sessions .concept-cards li {
+    flex: 0 1 calc((100% - 0.875rem) / 2);
+  }
+
+  #sessions .concept-card-image[data-shape="tall"] {
+    aspect-ratio: 4 / 3;
+  }
+
+  #sessions .concept-card-body {
+    padding: 0.9rem 1rem 0.6rem;
+  }
+
+  #sessions .concept-card-action {
+    justify-content: center;
+    padding: 0 1rem 1rem;
+  }
+
+  #sessions .concept-card-action .concept-pill {
+    width: 100%;
+    min-height: 2.5rem;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.8125rem;
+  }
+}
+
+@media (min-width: 760px) and (max-width: 900px) {
+  #sessions .concept-cards li {
+    flex-basis: calc((100% - 1.75rem) / 3);
+  }
+
+  #sessions .concept-cards h3 {
+    font-size: 1.05rem;
+  }
+
+  #sessions .concept-card-action .concept-pill {
+    gap: 0.4rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* Phones: same card, shorter image and a slimmer centred button. */
+@media (max-width: 600px) {
+  #sessions .concept-card-image[data-shape="tall"] {
+    aspect-ratio: 2 / 1;
+  }
+
+  #sessions .concept-card-body {
+    gap: 0.25rem;
+    padding: 0.8rem 1rem 0.6rem;
+  }
+
+  #sessions .concept-card-action,
+  #sessions .concept-card-action:not(:has(strong)) {
+    flex-direction: row;
+    justify-content: center;
+    padding: 0 1rem 0.9rem;
+  }
+
+  #sessions .concept-card-action .concept-pill,
+  #sessions .concept-card-action:not(:has(strong)) .concept-pill {
+    width: 100%;
+    min-height: 2.5rem;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.8125rem;
+  }
+}
+
+/* Meet Aurora on phones: larger portrait, centred copy, smaller body text. */
+@media (max-width: 600px) {
+  .concept-about {
+    gap: 1.5rem;
+  }
+
+  .concept-about .concept-arch-frame {
+    width: min(88%, 22rem);
+  }
+
+  .concept-about .concept-copy {
+    text-align: center;
+  }
+
+  .concept-about .concept-copy::before {
+    content: "Meet Aurora";
+    display: block;
+    margin-bottom: 0.4rem;
+    color: var(--concept-muted);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .concept-about .concept-copy h2 {
+    margin-inline: auto;
+  }
+
+  .concept-about .concept-copy > p {
+    margin-inline: auto;
+    font-size: 0.875rem;
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+
+  .concept-about .concept-copy .concept-signature {
+    font-size: 1rem;
+  }
+
+  .concept-about .concept-actions {
+    justify-content: center;
+  }
+}
+
+/* Fear Clear on phones: matches Meet Aurora (larger portrait, centred copy). */
+@media (max-width: 600px) {
+  .concept-meditation .concept-split {
+    gap: 1.5rem;
+  }
+
+  .concept-meditation .concept-split > .concept-arch-frame {
+    width: min(88%, 22rem);
+  }
+
+  .concept-meditation .concept-copy {
+    text-align: center;
+  }
+
+  .concept-meditation .concept-copy::before {
+    content: "Free meditation";
+    display: block;
+    margin-bottom: 0.4rem;
+    color: var(--concept-muted);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .concept-meditation .concept-copy h2,
+  .concept-meditation .concept-copy > p {
+    margin-inline: auto;
+  }
+
+  .concept-meditation .concept-copy > p {
+    font-size: 0.875rem;
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+
+  .concept-meditation .meditation-signup {
+    text-align: start;
+  }
+}
+
+/* Phones: product cards keep the tablet look (padded card, rounded square
+   thumbnail), scaled down, with breathing room between cards. */
+@media (max-width: 600px) {
+  #shop .concept-cards {
+    gap: 1.125rem;
+  }
+
+  #shop .concept-cards li {
+    grid-template-columns: 6.25rem minmax(0, 1fr);
+    column-gap: 0.875rem;
+    align-items: center;
+    padding: 0.75rem;
+  }
+
+  #shop .concept-card-image {
+    align-self: center;
+    aspect-ratio: 1;
+    border-radius: 0.5rem;
+  }
+
+  #shop .concept-card-image img {
+    object-position: center;
+  }
+
+  #shop .concept-cards h3 {
+    font-size: 0.95rem;
+    line-height: 1.3;
+  }
+
+  #shop .concept-cards p {
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  #shop .concept-card-action:has(strong) strong {
+    font-size: 1rem;
+  }
+
+  /* Sessions: taller photo, smaller text. */
+  #sessions .concept-card-image[data-shape="tall"] {
+    aspect-ratio: 3 / 2;
+  }
+
+  #sessions .concept-cards h3 {
+    font-size: 1rem;
+  }
+
+  #sessions .concept-cards p {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+}
+
+/* Session cards: centre the text at every width. */
+#sessions .concept-card-body {
+  text-align: center;
 }

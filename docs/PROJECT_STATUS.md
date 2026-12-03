@@ -1,7 +1,29 @@
 # Project status
 
-- **Last updated** · 2026-12-01
+- **Last updated** · 2026-12-03
 - **Current phase** · Public site pages ready for review
+
+## Homepage phone lightening
+
+One phone block (≤600px) at the end of `src/app/home.css` makes everything below the hero lighter: 1.7rem section headings, 0.9375rem body, 2.75rem section padding, smaller portrait arches (max 16rem), a compact method list, 16:9 session card images with a hairline border and soft shadow, product cards as compact rows (thumbnail, two-line description, price and small button), smaller testimonial quotes, and 2.75rem buttons. Desktop is unchanged. TypeScript passed. Biome passes for project files; it still reports formatting in the local `.commandcode/settings.json`, which this work did not touch. A headless Chrome capture at a 390×844 viewport confirmed every section. The menu, form submission, and 320px were not re-checked.
+
+The same lighter type and spacing now apply up to 900px. From 440px to 900px, session cards are side-by-side rows with the image on the left. Tablets (601–900px) use a 44rem column, larger product thumbnails, and a three-part method row. Bold words in body copy use weight 600. Headless Chrome captures at 464px and 768px confirmed the layout.
+
+On tablets (601–900px), the About and Fear Clear copy, the About buttons, the signup form, and the Readings heading are now centred under the centred portraits and section titles. Up to 900px, session card buttons match the product buttons: small (0.75rem) and on the right. Biome passed for `home.css`. Captures at 390px and 768px confirmed the layout.
+
+Card buttons no longer wrap: they use `nowrap`, and between 901px and 1180px they're a step smaller (0.8125rem, tighter padding). In the 440–900px row cards, session buttons now sit at the left, under the description. Stacked phone cards (<440px) keep them on the right. Captures at 768px and 920px confirmed both.
+
+Session cards are back to the large-screen card at every size (image on top, centred full-width button); the side-by-side rows are gone. Tablets: three compact columns from 760px (4:3 images, 0.75rem buttons), two columns with the third centred at 601–759px. Phones: 2:1 images, tighter body, 2.5rem buttons. Captures at 390px, 640px and 768px confirmed the layout.
+
+Meet Aurora on phones: wider portrait (up to 22rem), a small "Meet Aurora" label above the heading (CSS only), centred heading, copy and buttons, and 0.875rem body text. Capture at 390px confirmed it.
+
+Fear Clear on phones matches Meet Aurora: wider portrait, a "Free meditation" label (CSS only), centred heading and copy at 0.875rem, form fields left-aligned. Capture at 407px confirmed it.
+
+Product cards on phones keep the tablet style: padded card with a rounded square thumbnail (6.25rem), cards 1.125rem apart, title 0.95rem, description 0.75rem. Session cards on phones: photo at 3:2 (was 2:1), title 1rem, description 0.8125rem, text centred. Biome passes; not yet re-captured.
+
+Footer brand logo (homepage concept footer) now uses the header wordmark, aurora-logo-header5.png, at up to 15rem wide. Biome and tsc pass; not yet checked in a browser.
+
+**Next:** check the phone and tablet pass on a real device and at 320px.
 
 ## Homepage polish
 
