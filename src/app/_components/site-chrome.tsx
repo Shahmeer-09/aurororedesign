@@ -128,9 +128,9 @@ export function SiteFooter() {
           <div className="concept-footer-brand">
             <a href="/" aria-label="Aurora Luna Star home">
               <Image
-                src="/aurora/aurora-logo.png"
-                width={172}
-                height={81}
+                src="/aurora/aurora-logo-header5.png"
+                width={867}
+                height={117}
                 alt=""
               />
             </a>
