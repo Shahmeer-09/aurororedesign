@@ -49,7 +49,7 @@ export default function PartnershipsPage() {
             aria-labelledby="kejiwa-heading"
             className="partner-opening sky-motion"
           >
-            <Reveal className="relative aspect-[5/4] w-full overflow-hidden  md:order-2 md:aspect-[5/5.5]">
+            <Reveal className="relative aspect-[5/4] w-full overflow-hidden rounded-2xl md:order-2 md:aspect-[5/5.5]">
               <Image
                 alt="Two Kejiwa bottles on a table with a small glass and copper beads"
                 className="object-cover object-[center_65%]"
@@ -71,8 +71,7 @@ export default function PartnershipsPage() {
             </div>
           </section>
           <div className="wrap py-10 partner-notes">
-            {" "}
-            <div className="mt-4 max-w-[60ch] space-y-4 leading-relaxed text-muted">
+            <div className="mt-2 max-w-[60ch] space-y-4 leading-relaxed text-muted">
               <p>
                 Kejiwa makes elixirs and mists for lightworkers, Reiki
                 practitioners, and others with a spiritual practice. The maker

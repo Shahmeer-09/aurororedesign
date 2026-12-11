@@ -76,7 +76,7 @@ export default function StarseedsPage() {
             </div>
             <Image
               alt=""
-              className="mx-auto h-auto w-full max-w-100 rounded-full"
+              className="mx-auto h-auto w-full max-w-100 rounded-2xl shadow-lg"
               height={900}
               sizes="(min-width: 768px) 400px, 90vw"
               src="/aurora/starseeds/welcome.webp"

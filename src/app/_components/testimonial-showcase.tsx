@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { MotionReveal } from "./home-motion";
 
 type Story = {
   name: string;
@@ -71,7 +72,12 @@ export function TestimonialShowcase({ stories }: { stories: Story[] }) {
   return (
     <section className="showcase" ref={root} aria-label="Client stories">
       <ul className="concept-quotes">
-        <li className="showcase-featured">
+        <MotionReveal
+          as="li"
+          variant="scale"
+          duration={0.6}
+          className="showcase-featured"
+        >
           <div
             className="showcase-stack"
             aria-live={playing ? "off" : "polite"}
@@ -130,9 +136,15 @@ export function TestimonialShowcase({ stories }: { stories: Story[] }) {
               </button>
             ))}
           </div>
-        </li>
-        {stories.slice(1).map(({ name, role, image, excerpt }) => (
-          <li key={name}>
+        </MotionReveal>
+        {stories.slice(1).map(({ name, role, image, excerpt }, index) => (
+          <MotionReveal
+            as="li"
+            key={name}
+            variant="up"
+            duration={0.5}
+            delay={index * 0.08}
+          >
             <figure>
               <blockquote>“{excerpt}”</blockquote>
               <figcaption>
@@ -143,7 +155,7 @@ export function TestimonialShowcase({ stories }: { stories: Story[] }) {
                 </span>
               </figcaption>
             </figure>
-          </li>
+          </MotionReveal>
         ))}
       </ul>
     </section>

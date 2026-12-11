@@ -34,7 +34,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${openSans.variable} ${adamina.variable} motion-safe:scroll-smooth`}
     >
-      <body className="bg-background font-sans text-foreground antialiased">
+      <body
+        id="top"
+        className="bg-background font-sans text-foreground antialiased"
+      >
         {children}
         <SiteFooter />
       </body>
