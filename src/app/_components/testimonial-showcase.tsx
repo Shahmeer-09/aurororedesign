@@ -75,7 +75,7 @@ export function TestimonialShowcase({ stories }: { stories: Story[] }) {
         <MotionReveal
           as="li"
           variant="scale"
-          duration={0.6}
+          duration={1.15}
           className="showcase-featured"
         >
           <div
@@ -142,8 +142,8 @@ export function TestimonialShowcase({ stories }: { stories: Story[] }) {
             as="li"
             key={name}
             variant="up"
-            duration={0.5}
-            delay={index * 0.08}
+            duration={1.05}
+            delay={index * 0.15}
           >
             <figure>
               <blockquote>“{excerpt}”</blockquote>

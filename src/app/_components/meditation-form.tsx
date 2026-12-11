@@ -35,7 +35,7 @@ export function MeditationForm() {
           observer.disconnect();
         }
       },
-      { rootMargin: "400px" },
+      { rootMargin: "900px" },
     );
     observer.observe(host.current);
     return () => observer.disconnect();

@@ -4,8 +4,8 @@ import { domAnimation, LazyMotion, MotionConfig } from "motion/react";
 import * as m from "motion/react-m";
 import { type ReactNode, useEffect, useState } from "react";
 
-// Matches --ease-out in src/app/globals.css.
-const EASE_OUT = [0.23, 1, 0.32, 1] as const;
+// Balanced easeOutCubic curve (easings.co) for smooth, unhurried scroll reveals.
+const EASE_OUT = [0.33, 1, 0.68, 1] as const;
 
 const VIEWPORT = {
   once: true,
@@ -31,8 +31,8 @@ const HIDDEN_STATES: Record<
   { opacity: number; transform?: string }
 > = {
   up: { opacity: 0, transform: "translate3d(0px, 18px, 0px)" },
-  left: { opacity: 0, transform: "translate3d(-24px, 0px, 0px)" },
-  right: { opacity: 0, transform: "translate3d(24px, 0px, 0px)" },
+  left: { opacity: 0, transform: "translate3d(-16px, 0px, 0px)" },
+  right: { opacity: 0, transform: "translate3d(16px, 0px, 0px)" },
   scale: { opacity: 0, transform: "translate3d(0px, 16px, 0px) scale(0.97)" },
   fade: { opacity: 0 },
 };
@@ -73,7 +73,7 @@ export function MotionReveal({
   variant = "up",
   as = "div",
   delay = 0,
-  duration = 0.56,
+  duration = 1.05,
   mount = false,
   className,
   id,

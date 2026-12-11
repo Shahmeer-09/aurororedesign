@@ -78,8 +78,8 @@ export default async function Home() {
               id="hero-title"
               variant="scale"
               mount
-              duration={0.65}
-              delay={0.08}
+              duration={1.25}
+              delay={0.12}
             >
               <Image
                 className="h-auto w-[min(85vw,47rem)]"
@@ -98,7 +98,7 @@ export default async function Home() {
                 <MotionReveal
                   as="figure"
                   variant="left"
-                  duration={0.72}
+                  duration={1.28}
                   className="concept-arch-frame"
                 >
                   <Image
@@ -114,16 +114,16 @@ export default async function Home() {
                   <MotionReveal
                     as="h2"
                     variant="right"
-                    duration={0.52}
-                    delay={0.04}
+                    duration={1.0}
+                    delay={0.08}
                   >
                     Hello, I’m <em>Aurora.</em>
                   </MotionReveal>
                   <MotionReveal
                     as="p"
                     variant="left"
-                    duration={0.68}
-                    delay={0.14}
+                    duration={1.22}
+                    delay={0.22}
                   >
                     I’m an <strong>Interdimensional Channel</strong> and Soul
                     Vibrational Alchemist. In session, I connect with the{" "}
@@ -133,8 +133,8 @@ export default async function Home() {
                   <MotionReveal
                     as="p"
                     variant="right"
-                    duration={0.74}
-                    delay={0.22}
+                    duration={1.3}
+                    delay={0.34}
                   >
                     That guidance arrives as{" "}
                     <strong>light codes through sound</strong> and as messages,
@@ -145,16 +145,16 @@ export default async function Home() {
                   <MotionReveal
                     as="p"
                     variant="up"
-                    duration={0.55}
-                    delay={0.28}
+                    duration={1.05}
+                    delay={0.44}
                     className="concept-signature"
                   >
                     — Aurora Luna Star
                   </MotionReveal>
                   <MotionReveal
                     variant="up"
-                    duration={0.5}
-                    delay={0.34}
+                    duration={1.0}
+                    delay={0.52}
                     className="concept-actions"
                   >
                     <a className="concept-pill" href="#sessions">
@@ -170,7 +170,7 @@ export default async function Home() {
 
             <section className="concept-section" id="method">
               <div className="concept-wrap">
-                <MotionReveal as="h2" variant="left" duration={0.52}>
+                <MotionReveal as="h2" variant="left" duration={1.0}>
                   My method, in <em>three movements</em>
                 </MotionReveal>
                 {/* <p className="concept-lede">
@@ -184,24 +184,24 @@ export default async function Home() {
                         as="span"
                         ariaHidden
                         variant="left"
-                        duration={0.46}
-                        delay={index * 0.08}
+                        duration={0.92}
+                        delay={index * 0.15}
                       >
                         0{index + 1}
                       </MotionReveal>
                       <MotionReveal
                         as="h3"
                         variant="left"
-                        duration={0.56}
-                        delay={index * 0.08 + 0.06}
+                        duration={1.05}
+                        delay={index * 0.15 + 0.1}
                       >
                         {name}
                       </MotionReveal>
                       <MotionReveal
                         as="p"
                         variant="right"
-                        duration={0.72}
-                        delay={index * 0.08 + 0.12}
+                        duration={1.22}
+                        delay={index * 0.15 + 0.18}
                       >
                         {description}
                       </MotionReveal>
@@ -216,14 +216,14 @@ export default async function Home() {
               id="sessions"
             >
               <div className="concept-wrap">
-                <MotionReveal as="h2" variant="fade" duration={0.56}>
+                <MotionReveal as="h2" variant="fade" duration={1.05}>
                   Work with me, <em>one to one</em>
                 </MotionReveal>
                 <MotionReveal
                   as="p"
                   variant="fade"
-                  duration={0.74}
-                  delay={0.12}
+                  duration={1.25}
+                  delay={0.18}
                   className="concept-lede"
                 >
                   Choose a private session based on what you’d like to explore.
@@ -234,8 +234,8 @@ export default async function Home() {
                       as="li"
                       key={name}
                       variant="scale"
-                      duration={0.52}
-                      delay={index * 0.08}
+                      duration={1.05}
+                      delay={index * 0.15}
                     >
                       <OfferingImage
                         shape="tall"
@@ -267,28 +267,28 @@ export default async function Home() {
             >
               <div id="free-gift" className="concept-wrap concept-split">
                 <div className="concept-copy">
-                  <MotionReveal as="h2" variant="left" duration={0.52}>
+                  <MotionReveal as="h2" variant="left" duration={1.0}>
                     What would you do <em>without the weight of fear?</em>
                   </MotionReveal>
                   <MotionReveal
                     as="p"
                     variant="right"
-                    duration={0.72}
-                    delay={0.12}
+                    duration={1.22}
+                    delay={0.2}
                   >
                     <strong>Fear Clear</strong> is my free 30-minute guided
                     meditation to help you make room for clarity, calm, and
                     courage.
                   </MotionReveal>
 
-                  <MotionReveal variant="up" duration={0.62} delay={0.2}>
+                  <MotionReveal variant="up" duration={1.1} delay={0.32}>
                     <MeditationForm />
                   </MotionReveal>
                 </div>
                 <MotionReveal
                   variant="right"
-                  duration={0.78}
-                  delay={0.08}
+                  duration={1.3}
+                  delay={0.14}
                   className="concept-arch-frame"
                 >
                   <Image
@@ -307,14 +307,14 @@ export default async function Home() {
               <div className="concept-wrap">
                 <div className="concept-shop-heading">
                   <div>
-                    <MotionReveal as="h2" variant="left" duration={0.5}>
+                    <MotionReveal as="h2" variant="left" duration={1.0}>
                       Readings <em>&amp; activations</em>
                     </MotionReveal>
                     <MotionReveal
                       as="p"
                       variant="left"
-                      duration={0.72}
-                      delay={0.1}
+                      duration={1.22}
+                      delay={0.18}
                       className="concept-lede"
                     >
                       Explore Aurora’s recorded teachings, meditations, and
@@ -323,8 +323,8 @@ export default async function Home() {
                   </div>
                   <MotionReveal
                     variant="right"
-                    duration={0.58}
-                    delay={0.12}
+                    duration={1.1}
+                    delay={0.22}
                     className="concept-view-more-slot"
                   >
                     <a
@@ -343,8 +343,8 @@ export default async function Home() {
                         as="li"
                         key={slug}
                         variant="scale"
-                        duration={0.52}
-                        delay={index * 0.08}
+                        duration={1.05}
+                        delay={index * 0.15}
                       >
                         <OfferingImage
                           shape="square"
@@ -373,14 +373,14 @@ export default async function Home() {
             <section className="concept-section concept-retreat" id="retreat">
               <div className="concept-wrap concept-split">
                 <div className="concept-copy">
-                  <MotionReveal as="h2" variant="left" duration={0.52}>
+                  <MotionReveal as="h2" variant="left" duration={1.0}>
                     Trust Yourself <em>Retreat</em>
                   </MotionReveal>
                   <MotionReveal
                     as="p"
                     variant="right"
-                    duration={0.74}
-                    delay={0.1}
+                    duration={1.22}
+                    delay={0.18}
                   >
                     Three days at the foot of Mount Shasta to explore intuition,
                     discernment, and the power of your inner knowing.
@@ -388,8 +388,8 @@ export default async function Home() {
                   <MotionReveal
                     as="dl"
                     variant="up"
-                    duration={0.64}
-                    delay={0.18}
+                    duration={1.1}
+                    delay={0.3}
                     className="concept-facts"
                   >
                     <div>
@@ -410,8 +410,8 @@ export default async function Home() {
                   </MotionReveal>
                   <MotionReveal
                     variant="up"
-                    duration={0.52}
-                    delay={0.24}
+                    duration={1.0}
+                    delay={0.4}
                     className="concept-actions"
                   >
                     <a
@@ -430,8 +430,8 @@ export default async function Home() {
                 </div>
                 <MotionReveal
                   variant="right"
-                  duration={0.78}
-                  delay={0.08}
+                  duration={1.3}
+                  delay={0.14}
                   className="concept-retreat-frame"
                 >
                   <Image
@@ -452,13 +452,13 @@ export default async function Home() {
             >
               <div className="concept-wrap">
                 <div className="concept-shop-heading">
-                  <MotionReveal as="h2" variant="left" duration={0.54}>
+                  <MotionReveal as="h2" variant="left" duration={1.0}>
                     From the people who’ve <em>sat with me</em>
                   </MotionReveal>
                   <MotionReveal
                     variant="right"
-                    duration={0.62}
-                    delay={0.1}
+                    duration={1.1}
+                    delay={0.18}
                     className="concept-view-more-slot"
                   >
                     <a
@@ -485,14 +485,14 @@ export default async function Home() {
               />
               <div className="concept-wrap concept-close-grid">
                 <div>
-                  <MotionReveal as="h2" variant="fade" duration={0.58}>
+                  <MotionReveal as="h2" variant="fade" duration={1.1}>
                     Your soul has already arrived. <em>Begin your journey.</em>
                   </MotionReveal>
                   <MotionReveal
                     as="p"
                     variant="fade"
-                    duration={0.76}
-                    delay={0.14}
+                    duration={1.3}
+                    delay={0.22}
                   >
                     You only need to remember who you already are. You don’t
                     have to do it alone.
@@ -500,8 +500,8 @@ export default async function Home() {
                 </div>
                 <MotionReveal
                   variant="fade"
-                  duration={0.6}
-                  delay={0.24}
+                  duration={1.1}
+                  delay={0.36}
                   className="concept-close-actions"
                 >
                   <a className="concept-pill" href="#sessions">

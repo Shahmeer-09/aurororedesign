@@ -325,6 +325,7 @@ html:has(.gate-dialog[open]) {
 
 .home-concept h2 {
   max-width: 22ch;
+  padding-bottom: 0.06em;
   font-size: clamp(1.95rem, 3.65vw, 3.15rem);
   line-height: 1.15;
   letter-spacing: -0.025em;
@@ -333,7 +334,12 @@ html:has(.gate-dialog[open]) {
 
 .home-concept h2 em {
   display: inline;
+  padding-inline-end: 0.12em;
   color: var(--concept-emphasis);
+}
+
+.motion-reveal {
+  backface-visibility: hidden;
 }
 
 .home-concept h3 {
@@ -983,7 +989,7 @@ html:has(.gate-dialog[open]) {
 }
 
 .concept-meditation .meditation-signup {
-  min-height: 0;
+  min-height: 16.5rem;
 }
 
 /* Testimonial showcase */
@@ -1238,7 +1244,7 @@ html:has(.gate-dialog[open]) {
 }
 
 .concept-meditation .meditation-signup {
-  min-height: 0;
+  min-height: 16.5rem;
 }
 
 #testimonials .concept-shop-heading {
@@ -1584,7 +1590,7 @@ html:has(.gate-dialog[open]) {
 
   .concept-meditation .meditation-signup {
     margin-top: 0.5rem;
-    min-height: 0;
+    min-height: 14rem;
   }
 }
 
