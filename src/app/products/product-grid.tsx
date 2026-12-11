@@ -27,7 +27,7 @@ export function ProductGrid({
           : "grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3"
       }
     >
-      {products.map(({ slug, title, price, originalPrice }) => (
+      {products.map(({ slug, title, price, originalPrice }, index) => (
         <li key={slug}>
           <a
             className={
@@ -38,12 +38,13 @@ export function ProductGrid({
             href={`/products/${slug}`}
           >
             <div
-              className={`relative overflow-hidden border border-line bg-surface motion-safe:transition-colors group-hover:border-control-line ${shelf ? "row-span-2 rounded-md" : "rounded-lg"}`}
+              className={`relative overflow-hidden border border-line bg-surface motion-safe:transition-colors group-hover:border-control-line ${shelf ? "row-span-2 rounded-md" : "rounded-xl"}`}
             >
               <Image
                 alt=""
-                className="aspect-square h-auto w-full object-cover"
+                className="aspect-square h-auto w-full object-cover motion-safe:transition-transform motion-safe:duration-300 group-hover:scale-[1.03]"
                 height={300}
+                preload={!shelf && index < 3}
                 sizes={
                   shelf
                     ? "(min-width: 1280px) 100px, 80px"

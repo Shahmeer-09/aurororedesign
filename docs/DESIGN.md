@@ -103,7 +103,7 @@ Selected interior-page introductions, product listings, and portraits reveal onc
 
 Product details open on ivory with the original cover beside the title, format, price, and shop link. On mobile, the title precedes the cover. Descriptions with a program list pair the overview with the list in a blush panel. On narrow screens the list follows the overview in reading order. Shorter descriptions use a centered reading column.
 
-The root layout owns the footer. The homepage footer sizes to its content and groups links under Explore, Sessions, and Connect beside the brand. Inner pages use a compact mark with Aurora’s introduction, linked photos, navigation, and socials. Their hero and footer imagery moves with scroll when motion is enabled. Inner pages close with a berry-to-plum copyright strip.
+The root layout owns the shared footer. Every page uses the compact four-column `#4E2F67` footer grouping links under Explore, Sessions, and Connect beside Aurora’s wordmark and Sedona introduction, closing with a ruled copyright and Back to top row. Inner-page heroes still use scroll-linked image movement when motion is enabled.
 
 ## Asset sources
 

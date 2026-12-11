@@ -58,7 +58,7 @@ export default async function Home() {
   const [deposit, retreat, ...recordings] = await getProductsPage();
 
   return (
-    <div className="journal" id="top">
+    <div className="journal">
       <a
         className="fixed top-3 left-3 z-10 -translate-y-[180%] bg-background px-4 py-3 text-foreground focus:translate-y-0"
         href="#main"
