@@ -413,6 +413,7 @@ main:has(+ .journal-footer) > :last-child:not(.photo-ending) {
 
 .concept-section {
   padding-block: clamp(3.75rem, 7vw, 6rem);
+  overflow-x: clip;
 }
 
 .home-concept h2 {
@@ -466,7 +467,9 @@ main:has(+ .journal-footer) > :last-child:not(.photo-ending) {
   background: transparent;
   text-decoration: none;
   transition:
+    transform 160ms var(--ease-out),
     background-color 200ms ease,
+    border-color 200ms ease,
     color 200ms ease;
 }
 
@@ -484,11 +487,20 @@ main:has(+ .journal-footer) > :last-child:not(.photo-ending) {
   background: var(--home-purple);
   color: var(--concept-light);
   text-align: center;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
 }
 
 .concept-pill:hover {
   border-color: var(--concept-emphasis);
   background: var(--concept-emphasis);
+}
+
+:is(.concept-pill, .concept-link, .showcase-more):active {
+  transform: scale(0.97);
 }
 
 .home-concept :focus-visible {
@@ -697,13 +709,15 @@ main:has(+ .journal-footer) > :last-child:not(.photo-ending) {
   background: var(--concept-light);
   box-shadow: 0 1.1rem 2.4rem -1.4rem rgb(61 35 79 / 0.4);
   transition:
-    transform 240ms var(--ease-out, ease),
+    translate 240ms var(--ease-out, ease),
     box-shadow 240ms ease;
 }
 
-.concept-cards li:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 1.6rem 3rem -1.4rem rgb(61 35 79 / 0.55);
+@media (hover: hover) and (pointer: fine) {
+  .concept-cards li:hover {
+    translate: 0 -4px;
+    box-shadow: 0 1.6rem 3rem -1.4rem rgb(61 35 79 / 0.55);
+  }
 }
 
 .concept-card-image {
@@ -816,6 +830,17 @@ main:has(+ .journal-footer) > :last-child:not(.photo-ending) {
   }
 
   .concept-cards li:hover {
+    translate: none;
+  }
+
+  :is(.concept-pill, .concept-link, .showcase-more) {
+    transition:
+      background-color 200ms ease,
+      border-color 200ms ease,
+      color 200ms ease;
+  }
+
+  :is(.concept-pill, .concept-link, .showcase-more):active {
     transform: none;
   }
 }
@@ -1164,7 +1189,9 @@ main:has(+ .journal-footer) > :last-child:not(.photo-ending) {
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background 200ms ease;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 200ms ease;
 }
 
 .showcase-more:hover {
@@ -1349,7 +1376,7 @@ main:has(+ .journal-footer) > :last-child:not(.photo-ending) {
 /* Small screens */
 @media (max-width: 900px) {
   .concept-meditation .concept-split > .concept-arch-frame,
-  .concept-retreat .concept-split > .concept-arch {
+  .concept-retreat .concept-split > :is(.concept-arch, .concept-retreat-frame) {
     order: -1;
     justify-self: center;
   }
@@ -1706,6 +1733,12 @@ main:has(+ .journal-footer) > :last-child:not(.photo-ending) {
 }
 
 @media (max-width: 600px) {
+  .concept-view-more-slot {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
   .concept-view-more {
     min-width: 0;
     width: 90%;
@@ -1773,7 +1806,7 @@ main:has(+ .journal-footer) > :last-child:not(.photo-ending) {
 
   /* Portraits: smaller arches so the copy shows sooner. */
   .concept-arch-frame,
-  .concept-retreat .concept-split > .concept-arch {
+  .concept-retreat .concept-split > :is(.concept-arch, .concept-retreat-frame) {
     width: min(72%, 16rem);
     justify-self: center;
   }
@@ -1843,7 +1876,7 @@ main:has(+ .journal-footer) > :last-child:not(.photo-ending) {
   }
 
   .concept-cards li:hover {
-    transform: none;
+    translate: none;
   }
 
   .concept-card-image[data-shape="tall"] {

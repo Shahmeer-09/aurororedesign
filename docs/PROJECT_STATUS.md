@@ -1,7 +1,13 @@
 # Project status
 
-- **Last updated** · 2026-12-03
+- **Last updated** · 2026-12-11
 - **Current phase** · Public site pages ready for review
+
+## Homepage scroll motion
+
+Added Framer Motion (`motion/react` + `LazyMotion` with `domAnimation` and `MotionConfig reducedMotion="user"`, reusing already-installed `motion` ^14.14.0) scroll-trigger reveals in `src/app/_components/home-motion.tsx` across every homepage section (`src/app/page.tsx` and `src/app/_components/testimonial-showcase.tsx`): hero mount scale-fade, differential-speed opposing left/right glides on split layouts (About, Method rows, Fear Clear, Shop and Testimonials headers, Retreat), calm centered opacity fade-ins on centered blocks (Sessions heading/lede and Closing CTA), staggered scale-fade session and product cards, and featured testimonial scale-fade + staggered quote cards. All animations use compositor-friendly `opacity` and full `transform` strings (`translate3d`/`scale`) with `--ease-out` (`[0.23, 1, 0.32, 1]`), fire once (`once: true`), reveal immediately on keyboard focus and reduced motion, and clip horizontal overflow per section (`overflow-x: clip`). Added `:active` press scale (`0.97`) on homepage actions and pointer-gated card hover lift via CSS `translate` in `src/app/home.css`.
+
+Checked: Biome (0 errors/warnings), `tsc --noEmit`, `npm run build` (21/21 static routes), and headless Chrome at 1440×900 and 390×844 (all 46 `.motion-reveal` elements triggered to `opacity: 1`, 0 stuck, 0px horizontal overflow, 0 console errors). Reduced-motion live emulation and 320px width were not visually re-captured.
 
 ## Homepage phone lightening
 
